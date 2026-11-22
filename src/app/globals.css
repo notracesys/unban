@@ -4,25 +4,25 @@
 
 @layer base {
   :root {
-    --background: 222 47% 4%;
-    --foreground: 210 40% 98%;
-    --card: 222 47% 6%;
-    --card-foreground: 210 40% 98%;
-    --popover: 222 47% 4%;
-    --popover-foreground: 210 40% 98%;
-    --primary: 217 91% 60%;
-    --primary-foreground: 210 40% 98%;
-    --secondary: 222 47% 12%;
-    --secondary-foreground: 210 40% 98%;
-    --muted: 222 47% 12%;
-    --muted-foreground: 215 20% 65%;
-    --accent: 217 91% 60%;
-    --accent-foreground: 210 40% 98%;
+    --background: 330 47% 4%;
+    --foreground: 330 40% 98%;
+    --card: 330 47% 6%;
+    --card-foreground: 330 40% 98%;
+    --popover: 330 47% 4%;
+    --popover-foreground: 330 40% 98%;
+    --primary: 330 81% 60%;
+    --primary-foreground: 330 40% 98%;
+    --secondary: 330 47% 12%;
+    --secondary-foreground: 330 40% 98%;
+    --muted: 330 47% 12%;
+    --muted-foreground: 330 20% 65%;
+    --accent: 330 81% 60%;
+    --accent-foreground: 330 40% 98%;
     --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 217 32% 17%;
-    --input: 217 32% 17%;
-    --ring: 217 91% 60%;
+    --destructive-foreground: 330 40% 98%;
+    --border: 330 32% 17%;
+    --input: 330 32% 17%;
+    --ring: 330 81% 60%;
     --radius: 1.25rem;
   }
 }
@@ -34,9 +34,9 @@
   body {
     @apply bg-background text-foreground selection:bg-primary/30 selection:text-white antialiased overflow-x-hidden;
     background-image: 
-      radial-gradient(at 0% 0%, hsla(217, 91%, 60%, 0.1) 0px, transparent 50%),
-      radial-gradient(at 100% 100%, hsla(217, 91%, 60%, 0.1) 0px, transparent 50%),
-      radial-gradient(at 50% 50%, hsla(222, 47%, 12%, 0.5) 0px, transparent 80%);
+      radial-gradient(at 0% 0%, hsla(330, 81%, 60%, 0.1) 0px, transparent 50%),
+      radial-gradient(at 100% 100%, hsla(330, 81%, 60%, 0.1) 0px, transparent 50%),
+      radial-gradient(at 50% 50%, hsla(330, 47%, 12%, 0.5) 0px, transparent 80%);
   }
 }
 
@@ -44,7 +44,7 @@
   width: 100%;
   height: 100px;
   z-index: 5;
-  background: linear-gradient(0deg, rgba(0, 0, 0, 0) 0%, rgba(59, 130, 246, 0.1) 50%, rgba(0, 0, 0, 0) 100%);
+  background: linear-gradient(0deg, rgba(0, 0, 0, 0) 0%, rgba(236, 72, 153, 0.1) 50%, rgba(0, 0, 0, 0) 100%);
   opacity: 0.1;
   position: absolute;
   bottom: 100%;
@@ -65,11 +65,11 @@
 }
 
 .text-glow {
-  text-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
+  text-shadow: 0 0 20px rgba(236, 72, 153, 0.5);
 }
 
-.blue-glow {
-  box-shadow: 0 0 50px -10px rgba(59, 130, 246, 0.3);
+.pink-glow {
+  box-shadow: 0 0 50px -10px rgba(236, 72, 153, 0.3);
 }
 
 @keyframes float {
@@ -85,6 +85,6 @@
 .cyber-grid {
   background-size: 40px 40px;
   background-image: 
-    linear-gradient(to right, rgba(59, 130, 246, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(59, 130, 246, 0.05) 1px, transparent 1px);
+    linear-gradient(to right, rgba(236, 72, 153, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(236, 72, 153, 0.05) 1px, transparent 1px);
 }

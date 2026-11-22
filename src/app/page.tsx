@@ -57,13 +57,13 @@ export default function Home() {
               <div className="absolute inset-0 bg-primary/20 blur-3xl rounded-full animate-pulse" />
               
               {/* Container do Logo */}
-              <div className="w-28 h-28 bg-black/40 border border-white/10 rounded-[2.5rem] flex items-center justify-center relative z-10 blue-glow backdrop-blur-2xl animate-float overflow-hidden shadow-[0_0_40px_rgba(59,130,246,0.3)]">
+              <div className="w-28 h-28 bg-black/40 border border-white/10 rounded-[2.5rem] flex items-center justify-center relative z-10 pink-glow backdrop-blur-2xl animate-float overflow-hidden shadow-[0_0_40px_rgba(236,72,153,0.3)]">
                 <div className="absolute inset-0 bg-gradient-to-tr from-primary/10 via-transparent to-primary/5" />
                 <Image 
                   src="/gaspar.png" 
                   alt="Gaspar Logo" 
                   fill
-                  className="relative z-20 object-cover drop-shadow-[0_0_15px_rgba(59,130,246,0.8)]"
+                  className="relative z-20 object-cover drop-shadow-[0_0_15px_rgba(236,72,153,0.8)]"
                   priority
                 />
               </div>
@@ -123,14 +123,14 @@ export default function Home() {
               <div className="absolute inset-0 bg-primary/20 blur-3xl rounded-full animate-pulse" />
               
               {/* Container Principal do Logo */}
-              <div className="w-32 h-32 bg-black/40 border border-white/10 rounded-[3rem] flex items-center justify-center relative z-10 blue-glow backdrop-blur-2xl animate-float overflow-hidden shadow-[0_0_60px_rgba(59,130,246,0.4)]">
+              <div className="w-32 h-32 bg-black/40 border border-white/10 rounded-[3rem] flex items-center justify-center relative z-10 pink-glow backdrop-blur-2xl animate-float overflow-hidden shadow-[0_0_60px_rgba(236,72,153,0.4)]">
                 <div className="absolute inset-0 bg-gradient-to-tr from-primary/15 via-transparent to-primary/10" />
-                <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(59,130,246,0.1)_0%,transparent_70%)]" />
+                <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(236,72,153,0.1)_0%,transparent_70%)]" />
                 <Image 
                   src="/gaspar.png" 
                   alt="Gaspar Logo" 
                   fill
-                  className="relative z-20 object-cover drop-shadow-[0_0_20px_rgba(59,130,246,0.8)] transition-transform duration-500 group-hover:scale-110"
+                  className="relative z-20 object-cover drop-shadow-[0_0_20px_rgba(236,72,153,0.8)] transition-transform duration-500 group-hover:scale-110"
                 />
               </div>
             </div>
@@ -196,7 +196,7 @@ export default function Home() {
             <p className="text-xs text-muted-foreground leading-relaxed font-medium max-w-md mx-auto">
               {t.ui.safetyText}
             </p>
-            <div className="inline-flex items-center gap-3 px-6 py-3 bg-primary/10 border border-primary/20 rounded-2xl text-primary font-black text-xs uppercase tracking-[0.2em] blue-glow">
+            <div className="inline-flex items-center gap-3 px-6 py-3 bg-primary/10 border border-primary/20 rounded-2xl text-primary font-black text-xs uppercase tracking-[0.2em] pink-glow">
               <Activity className="w-4 h-4" />
               {t.ui.waitDays}
             </div>

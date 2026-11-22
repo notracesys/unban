@@ -19,8 +19,7 @@ import {
   Activity,
   MessageCircle,
   Clock,
-  ShieldCheck,
-  ChevronRight
+  ShieldCheck
 } from 'lucide-react';
 import { translations, type Language } from '@/lib/translations';
 
@@ -51,13 +50,13 @@ export function RecoveryForm({ lang }: RecoveryFormProps) {
   if (success) {
     return (
       <div className="w-full space-y-6 animate-in zoom-in-95 duration-500">
-        <div className="glass-card rounded-[2.5rem] p-8 sm:p-12 border-primary/30 shadow-[0_0_80px_rgba(59,130,246,0.15)] text-center relative overflow-hidden">
+        <div className="glass-card rounded-[2.5rem] p-8 sm:p-12 border-primary/30 shadow-[0_0_80px_rgba(236,72,153,0.15)] text-center relative overflow-hidden">
           <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-primary to-transparent animate-pulse" />
           
           <div className="flex justify-center mb-8">
             <div className="relative">
               <div className="absolute -inset-4 bg-primary/20 blur-2xl rounded-full animate-pulse" />
-              <div className="w-20 h-20 rounded-[2rem] bg-primary/10 border-2 border-primary/50 flex items-center justify-center text-primary blue-glow relative z-10">
+              <div className="w-20 h-20 rounded-[2rem] bg-primary/10 border-2 border-primary/50 flex items-center justify-center text-primary pink-glow relative z-10">
                 <CheckCircle2 className="w-10 h-10" />
               </div>
             </div>
@@ -279,7 +278,7 @@ export function RecoveryForm({ lang }: RecoveryFormProps) {
           <Button 
             type="submit"
             disabled={loading || !formData.email || !formData.nickname || !formData.id || !formData.reason}
-            className="w-full h-16 bg-primary hover:bg-primary/90 text-white font-black uppercase tracking-[0.2em] rounded-xl shadow-[0_15px_30px_rgba(59,130,246,0.3)] transition-all active:scale-[0.98] disabled:opacity-30 flex items-center justify-center gap-3 text-xs"
+            className="w-full h-16 bg-primary hover:bg-primary/90 text-white font-black uppercase tracking-[0.2em] rounded-xl shadow-[0_15px_30px_rgba(236,72,153,0.3)] transition-all active:scale-[0.98] disabled:opacity-30 flex items-center justify-center gap-3 text-xs"
           >
             {loading ? (
               <> <Loader2 className="w-5 h-5 animate-spin" /> {t.submitting} </>
