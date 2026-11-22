@@ -16,93 +16,9 @@ import { SupportWidget } from '@/components/cyber/SupportWidget';
 import { RecoveryForm } from '@/components/cyber/RecoveryForm';
 
 export default function Home() {
-  const [language, setLanguage] = useState<Language | null>(null);
-  const [hasChecked, setHasChecked] = useState(false);
-
-  const t = language ? translations[language] : null;
-
-  useEffect(() => {
-    const savedLang = localStorage.getItem('unban_strategy_lang') as Language;
-    if (savedLang && translations[savedLang]) {
-      setLanguage(savedLang);
-    }
-    setHasChecked(true);
-  }, []);
-
-  const selectLanguage = (lang: Language) => {
-    setLanguage(lang);
-    localStorage.setItem('unban_strategy_lang', lang);
-  };
-
-  if (!hasChecked) {
-    return <div className="min-h-screen bg-background" />;
-  }
-
-  if (!language || !t) {
-    return (
-      <div className="fixed inset-0 z-[200] bg-background flex flex-col items-center justify-center p-6 overflow-hidden cyber-grid">
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <div className="absolute -top-[20%] -left-[10%] w-[60%] h-[60%] bg-primary/20 blur-[150px] rounded-full animate-pulse" />
-          <div className="absolute -bottom-[20%] -right-[10%] w-[60%] h-[60%] bg-primary/20 blur-[150px] rounded-full animate-pulse" style={{ animationDelay: '2s' }} />
-        </div>
-        
-        <div className="max-w-md w-full space-y-12 text-center relative z-10 animate-in fade-in slide-in-from-bottom-8 duration-1000">
-          <div className="flex justify-center">
-            <div className="relative group">
-              {/* Anéis de Energia */}
-              <div className="absolute -inset-4 border border-primary/20 rounded-full animate-[spin_10s_linear_infinite] opacity-50" />
-              <div className="absolute -inset-2 border-t-2 border-l-2 border-primary/40 rounded-full animate-[spin_4s_linear_infinite]" />
-              
-              {/* Brilho Externo */}
-              <div className="absolute inset-0 bg-primary/20 blur-3xl rounded-full animate-pulse" />
-              
-              {/* Container do Logo */}
-              <div className="w-28 h-28 bg-black/40 border border-white/10 rounded-[2.5rem] flex items-center justify-center relative z-10 pink-glow backdrop-blur-2xl animate-float overflow-hidden shadow-[0_0_40px_rgba(236,72,153,0.3)]">
-                <div className="absolute inset-0 bg-gradient-to-tr from-primary/10 via-transparent to-primary/5" />
-                <Image 
-                  src="/logo.png" 
-                  alt="Logo" 
-                  fill
-                  className="relative z-20 object-cover drop-shadow-[0_0_15px_rgba(236,72,153,0.8)]"
-                  priority
-                />
-              </div>
-            </div>
-          </div>
-
-          <div className="space-y-4 px-4">
-            <h2 className="text-3xl font-black tracking-tighter text-white uppercase italic text-glow">
-              Selecione o Idioma
-            </h2>
-            <div className="flex items-center justify-center gap-3 text-[10px] font-black text-primary uppercase tracking-[0.5em] opacity-80">
-              <Activity className="w-3 h-3" />
-              INICIALIZAÇÃO DE PROTOCOLO
-            </div>
-          </div>
-
-          <div className="grid gap-4 pt-4 px-4">
-            {[
-              { id: 'pt', label: 'Português (BR)', flag: '🇧🇷' },
-              { id: 'en', label: 'English (US)', flag: '🇺🇸' },
-              { id: 'es', label: 'Español (ES)', flag: '🇪🇸' }
-            ].map((lang) => (
-              <Button 
-                key={lang.id}
-                onClick={() => selectLanguage(lang.id as Language)} 
-                className="h-16 w-full bg-white/[0.03] hover:bg-white/[0.08] border border-white/10 hover:border-primary/50 text-white font-bold rounded-2xl transition-all flex items-center justify-between px-8 group"
-              >
-                <div className="flex items-center gap-4">
-                  <span className="text-2xl">{lang.flag}</span>
-                  <span className="tracking-widest uppercase text-xs">{lang.label}</span>
-                </div>
-                <ChevronRight className="w-4 h-4 opacity-50 group-hover:opacity-100 transition-all text-primary" />
-              </Button>
-            ))}
-          </div>
-        </div>
-      </div>
-    );
-  }
+  // Fixando o idioma em PT-BR
+  const language: Language = 'pt';
+  const t = translations[language];
 
   return (
     <main className="min-h-screen bg-background text-foreground flex flex-col items-center selection:bg-primary/30 overflow-x-hidden cyber-grid">
@@ -136,7 +52,7 @@ export default function Home() {
             </div>
           </div>
           <div className="space-y-4">
-            <h1 className="text-5xl sm:text-7xl font-black tracking-tighter text-white uppercase italic leading-[0.8] text-glow">
+            <h1 className="text-5xl sm:text-7xl font-black tracking-tighter text-white uppercase italic leading-[0.8] text-glow text-center">
               {t.hero.title}<br />
               <span className="text-primary">{t.hero.titleAccent}</span>
             </h1>
