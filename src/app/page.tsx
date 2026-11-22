@@ -60,8 +60,8 @@ export default function Home() {
               <div className="w-28 h-28 bg-black/40 border border-white/10 rounded-[2.5rem] flex items-center justify-center relative z-10 pink-glow backdrop-blur-2xl animate-float overflow-hidden shadow-[0_0_40px_rgba(236,72,153,0.3)]">
                 <div className="absolute inset-0 bg-gradient-to-tr from-primary/10 via-transparent to-primary/5" />
                 <Image 
-                  src="/gaspar.png" 
-                  alt="Gaspar Logo" 
+                  src="/logo.png" 
+                  alt="Logo" 
                   fill
                   className="relative z-20 object-cover drop-shadow-[0_0_15px_rgba(236,72,153,0.8)]"
                   priority
@@ -127,8 +127,8 @@ export default function Home() {
                 <div className="absolute inset-0 bg-gradient-to-tr from-primary/15 via-transparent to-primary/10" />
                 <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(236,72,153,0.1)_0%,transparent_70%)]" />
                 <Image 
-                  src="/gaspar.png" 
-                  alt="Gaspar Logo" 
+                  src="/logo.png" 
+                  alt="Logo" 
                   fill
                   className="relative z-20 object-cover drop-shadow-[0_0_20px_rgba(236,72,153,0.8)] transition-transform duration-500 group-hover:scale-110"
                 />
