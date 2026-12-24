@@ -121,7 +121,7 @@ export default function Home() {
         </div>
         <div className="px-3 py-1 rounded-full bg-primary/10 border border-primary/20 flex items-center gap-2">
           <div className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
-          <span className="text-[8px] font-bold text-primary uppercase">Auditando</span>
+          <span className="text-[8px] font-bold text-primary uppercase">SISTEMA ATIVO</span>
         </div>
       </header>
 
@@ -131,7 +131,7 @@ export default function Home() {
           <div className="space-y-4 px-6 animate-in fade-in slide-in-from-bottom-2 duration-500">
             <div className="warning-banner rounded-lg">
               <AlertTriangle className="w-4 h-4 shrink-0" />
-              <span>Aviso: Selecione o motivo do banimento para liberar os modelos.</span>
+              <span>Aviso: Selecione o motivo do banimento para liberar os prompts.</span>
             </div>
 
             <div className="py-2">
@@ -170,8 +170,8 @@ export default function Home() {
             </div>
 
             <div className="py-2">
-              <h2 className="text-xl font-black text-white uppercase italic leading-none">Escolha a<br/><span className="text-primary text-3xl">Abordagem</span></h2>
-              <p className="text-[9px] text-muted-foreground uppercase font-bold tracking-widest mt-1">8 modelos agressivos da Equipe da Ravena.</p>
+              <h2 className="text-xl font-black text-white uppercase italic leading-none">Escolha seu<br/><span className="text-primary text-3xl">Modelo</span></h2>
+              <p className="text-[9px] text-muted-foreground uppercase font-bold tracking-widest mt-1">8 abordagens agressivas da Equipe da Ravena.</p>
             </div>
 
             <div className="grid gap-2 max-h-[65vh] overflow-y-auto pr-1 custom-scrollbar pb-20">
@@ -295,12 +295,12 @@ export default function Home() {
           <div className="space-y-4 px-6 animate-in zoom-in-95 duration-500 pb-20">
             <div className="bg-green-600 text-white warning-banner rounded-lg">
               <CheckCircle2 className="w-4 h-4 shrink-0" />
-              <span>Prompt estruturado! Copie os campos para o site da Garena.</span>
+              <span>Pronto! Replique os dados abaixo no site oficial.</span>
             </div>
 
             <div className="text-center py-2">
-              <h2 className="text-xl font-black text-white uppercase italic leading-none">Guia de<br/><span className="text-primary text-3xl">Preenchimento</span></h2>
-              <p className="text-[8px] text-muted-foreground uppercase font-bold tracking-widest mt-1">Replique cada dado no formulário oficial abaixo.</p>
+              <h2 className="text-xl font-black text-white uppercase italic leading-none">Guia de<br/><span className="text-primary text-3xl">Cópia</span></h2>
+              <p className="text-[8px] text-muted-foreground uppercase font-bold tracking-widest mt-1">Siga a ordem dos campos no formulário da Garena.</p>
             </div>
 
             <div className="bg-[#fcfcfc] rounded-2xl overflow-hidden shadow-2xl border border-black/10 text-[#333]">
@@ -365,7 +365,7 @@ export default function Home() {
                 </div>
 
                 <div className="space-y-1">
-                  <label className="text-[10px] font-bold text-gray-500 uppercase tracking-tighter">Descrição (Prompt Estratégico) <span className="text-red-500">*</span></label>
+                  <label className="text-[10px] font-bold text-gray-500 uppercase tracking-tighter">Descrição (Modelo Tático) <span className="text-red-500">*</span></label>
                   <div className="relative">
                     <div className="p-3 bg-white border border-gray-200 rounded min-h-[200px] text-[10px] leading-relaxed whitespace-pre-wrap font-medium overflow-y-auto max-h-[300px]">
                       {getFinalText()}
@@ -374,7 +374,7 @@ export default function Home() {
                       onClick={() => copyToClipboard(getFinalText(), 'Descrição')}
                       className="absolute bottom-3 right-3 bg-primary hover:bg-primary/90 text-white text-[9px] h-8 px-4 font-black uppercase rounded-full shadow-lg flex items-center gap-2 active:scale-95 transition-all"
                     >
-                      COPIAR PROMPT <Copy className="w-3 h-3" />
+                      COPIAR TEXTO <Copy className="w-3 h-3" />
                     </button>
                   </div>
                 </div>
