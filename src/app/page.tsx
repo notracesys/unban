@@ -18,12 +18,10 @@ import {
   ShieldAlert,
   Info,
   History,
-  Calendar as CalendarIcon,
-  Search
+  Calendar as CalendarIcon
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Textarea } from '@/components/ui/textarea';
 import { Calendar } from '@/components/ui/calendar';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { useToast } from '@/hooks/use-toast';
@@ -44,7 +42,6 @@ export default function Home() {
     nickname: '',
     id: '',
     date: '',
-    facts: '',
     suspensionTime: 'Permanente',
     subject: 'Solicitação de Verificação de Acesso à Conta'
   });
@@ -78,8 +75,6 @@ export default function Home() {
     text = text.replace(/\[data\]/g, formData.date || '___/___/___');
     text = text.replace(/\[nickname\]/g, formData.nickname || '___________');
     text = text.replace(/\[ID\]/g, formData.id || '___________');
-    text = text.replace(/\[fatos\]/g, formData.facts || '(Descreva o que aconteceu)');
-    text = text.replace(/\[descreva .*?\]/g, formData.facts || '(Descreva o que aconteceu)');
     return text;
   };
 
@@ -279,16 +274,6 @@ export default function Home() {
                 </div>
               </div>
 
-              <div className="space-y-1.5">
-                <label className="text-[8px] font-black text-primary uppercase tracking-[0.2em] italic ml-1">Relato dos Fatos (O que houve?)</label>
-                <Textarea 
-                  placeholder="Descreva o que aconteceu: dispositivo, apps abertos, última partida..."
-                  className="min-h-[100px] bg-white/[0.03] border-white/5 rounded-xl p-4 text-[10px] leading-relaxed resize-none focus:border-primary/50"
-                  value={formData.facts}
-                  onChange={e => setFormData({...formData, facts: e.target.value})}
-                />
-              </div>
-
               <Button 
                 onClick={() => {
                    if (!formData.date.includes('/')) {
@@ -297,7 +282,7 @@ export default function Home() {
                    }
                    setStep('result');
                 }}
-                disabled={!formData.nickname || !formData.id || !formData.date || !formData.facts || !formData.email}
+                disabled={!formData.nickname || !formData.id || !formData.date || !formData.email}
                 className="w-full h-14 bg-primary hover:bg-primary/90 text-white font-black uppercase tracking-widest rounded-xl shadow-lg shadow-primary/20 transition-all active:scale-95 disabled:opacity-20 text-[10px]"
               >
                 ESTRUTURAR TICKET AGORA
@@ -439,4 +424,3 @@ export default function Home() {
     </main>
   );
 }
-
