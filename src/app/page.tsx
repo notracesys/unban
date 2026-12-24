@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState } from 'react';
@@ -17,7 +16,8 @@ import {
   HelpCircle,
   ShieldAlert,
   Info,
-  History
+  History,
+  Calendar
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -40,6 +40,7 @@ export default function Home() {
     date: '',
     facts: '',
     suspensionTime: 'Permanente',
+    // Assunto agora é fixo e estratégico
     subject: 'Solicitação de Verificação de Acesso à Conta'
   });
 
@@ -108,12 +109,12 @@ export default function Home() {
           <div className="space-y-4 px-6 animate-in fade-in slide-in-from-bottom-2 duration-500">
             <div className="warning-banner rounded-lg">
               <AlertTriangle className="w-4 h-4 shrink-0" />
-              <span>Aviso: Selecione o motivo real para ver os prompts certos.</span>
+              <span>Aviso: Selecione o motivo real para ver os modelos certos.</span>
             </div>
 
             <div className="py-2">
               <h1 className="text-xl font-black text-white uppercase italic leading-none">Tipo do seu<br/><span className="text-primary text-3xl">Banimento</span></h1>
-              <p className="text-[9px] text-muted-foreground uppercase font-bold tracking-widest mt-1">Escolha abaixo para liberar os textos de ajuda.</p>
+              <p className="text-[9px] text-muted-foreground uppercase font-bold tracking-widest mt-1">Escolha abaixo para liberar os modelos de recuperação.</p>
             </div>
 
             <div className="grid gap-2 pb-10">
@@ -129,7 +130,7 @@ export default function Home() {
                     </div>
                     <div className="text-left">
                       <span className="text-[11px] font-black uppercase italic text-white/90 block leading-tight">{data.title}</span>
-                      <span className="text-[8px] text-muted-foreground font-bold uppercase tracking-tighter">Ver Prompts</span>
+                      <span className="text-[8px] text-muted-foreground font-bold uppercase tracking-tighter">Ver Modelos</span>
                     </div>
                   </div>
                   <ArrowRight className="w-4 h-4 text-primary opacity-30 group-hover:opacity-100 transition-opacity" />
@@ -148,8 +149,8 @@ export default function Home() {
             </div>
 
             <div className="py-2">
-              <h2 className="text-xl font-black text-white uppercase italic leading-none">Escolha o<br/><span className="text-primary text-3xl">Modelo de Texto</span></h2>
-              <p className="text-[9px] text-muted-foreground uppercase font-bold tracking-widest mt-1">Selecione uma abordagem para o seu ticket.</p>
+              <h2 className="text-xl font-black text-white uppercase italic leading-none">Escolha seu<br/><span className="text-primary text-3xl">Modelo de Ticket</span></h2>
+              <p className="text-[9px] text-muted-foreground uppercase font-bold tracking-widest mt-1">Selecione uma abordagem para o seu caso.</p>
             </div>
 
             <div className="grid gap-2 max-h-[65vh] overflow-y-auto pr-1 custom-scrollbar pb-20">
@@ -172,32 +173,22 @@ export default function Home() {
           <div className="space-y-4 px-6 animate-in fade-in slide-in-from-right-2 duration-500 pb-20">
              <div className="danger-banner rounded-lg">
               <ShieldAlert className="w-4 h-4 shrink-0" />
-              <span>Atenção: Use dados 100% reais ou o pedido será ignorado.</span>
+              <span>Atenção: Use dados 100% reais ou o suporte ignorará o pedido.</span>
             </div>
 
             <div className="py-2">
-              <h2 className="text-xl font-black text-white uppercase italic leading-none">Dados para<br/><span className="text-primary text-3xl">o Ticket</span></h2>
-              <p className="text-[9px] text-muted-foreground uppercase font-bold tracking-widest mt-1">Essas informações vão preencher o seu texto final.</p>
+              <h2 className="text-xl font-black text-white uppercase italic leading-none">Dados para<br/><span className="text-primary text-3xl">Recuperação</span></h2>
+              <p className="text-[9px] text-muted-foreground uppercase font-bold tracking-widest mt-1">Preencha para estruturar seu ticket final.</p>
             </div>
             
             <div className="space-y-4">
               <div className="space-y-1.5">
-                <label className="text-[8px] font-black text-primary uppercase tracking-[0.2em] italic ml-1">E-mail de Contato (Válido)</label>
+                <label className="text-[8px] font-black text-primary uppercase tracking-[0.2em] italic ml-1">E-mail de Contato (Para Resposta)</label>
                 <Input 
-                  placeholder="E-mail para receber a resposta..."
+                  placeholder="E-mail que você tem acesso..."
                   className="h-12 bg-white/[0.03] border-white/5 rounded-xl px-4 text-xs focus:border-primary/50"
                   value={formData.email}
                   onChange={e => setFormData({...formData, email: e.target.value})}
-                />
-              </div>
-
-              <div className="space-y-1.5">
-                <label className="text-[8px] font-black text-primary uppercase tracking-[0.2em] italic ml-1">Assunto do Ticket</label>
-                <Input 
-                  placeholder="Ex: Verificação referente ao acesso da conta"
-                  className="h-12 bg-white/[0.03] border-white/5 rounded-xl px-4 text-xs focus:border-primary/50"
-                  value={formData.subject}
-                  onChange={e => setFormData({...formData, subject: e.target.value})}
                 />
               </div>
 
@@ -234,19 +225,22 @@ export default function Home() {
                 </div>
                 <div className="space-y-1.5">
                   <label className="text-[8px] font-black text-primary uppercase tracking-[0.2em] italic ml-1">Data do Ocorrido</label>
-                  <Input 
-                    placeholder="DD/MM/AAAA"
-                    className="h-12 bg-white/[0.03] border-white/5 rounded-xl px-4 text-xs focus:border-primary/50"
-                    value={formData.date}
-                    onChange={e => setFormData({...formData, date: e.target.value})}
-                  />
+                  <div className="relative">
+                    <Input 
+                      placeholder="DD/MM/AAAA"
+                      className="h-12 bg-white/[0.03] border-white/5 rounded-xl px-4 text-xs focus:border-primary/50 pr-10"
+                      value={formData.date}
+                      onChange={e => setFormData({...formData, date: e.target.value})}
+                    />
+                    <Calendar className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground opacity-30" />
+                  </div>
                 </div>
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-[8px] font-black text-primary uppercase tracking-[0.2em] italic ml-1">Relato dos Fatos (O que aconteceu?)</label>
+                <label className="text-[8px] font-black text-primary uppercase tracking-[0.2em] italic ml-1">Relato dos Fatos (O que houve?)</label>
                 <Textarea 
-                  placeholder="Conte com suas palavras o que você estava fazendo antes de ser banido..."
+                  placeholder="Conte com suas palavras o que aconteceu antes do banimento..."
                   className="min-h-[100px] bg-white/[0.03] border-white/5 rounded-xl p-4 text-[10px] leading-relaxed resize-none focus:border-primary/50"
                   value={formData.facts}
                   onChange={e => setFormData({...formData, facts: e.target.value})}
@@ -258,7 +252,7 @@ export default function Home() {
                 disabled={!formData.nickname || !formData.id || !formData.date || !formData.facts || !formData.email}
                 className="w-full h-14 bg-primary hover:bg-primary/90 text-white font-black uppercase tracking-widest rounded-xl shadow-lg shadow-primary/20 transition-all active:scale-95 disabled:opacity-20 text-[10px]"
               >
-                ESTRUTURAR MEU TICKET AGORA
+                GERAR TICKET AGORA
               </Button>
             </div>
           </div>
@@ -274,7 +268,7 @@ export default function Home() {
 
             <div className="text-center py-2">
               <h2 className="text-xl font-black text-white uppercase italic leading-none">Guia de<br/><span className="text-primary text-3xl">Preenchimento</span></h2>
-              <p className="text-[8px] text-muted-foreground uppercase font-bold tracking-widest mt-1">Copie campo por campo para não errar.</p>
+              <p className="text-[8px] text-muted-foreground uppercase font-bold tracking-widest mt-1">Copie cada campo para o formulário oficial.</p>
             </div>
 
             {/* Simulação Visual do Suporte Garena */}
@@ -290,7 +284,7 @@ export default function Home() {
               
               <div className="p-5 space-y-5">
                 <div className="space-y-1">
-                  <label className="text-[10px] font-bold text-gray-500">Requester <span className="text-red-500">*</span></label>
+                  <label className="text-[10px] font-bold text-gray-500 uppercase tracking-tighter">Requester (E-mail) <span className="text-red-500">*</span></label>
                   <div className="p-3 bg-gray-50 border border-gray-200 rounded flex justify-between items-center text-[10px] font-semibold">
                     {formData.email}
                     <button onClick={() => copyToClipboard(formData.email, 'E-mail')} className="text-primary active:scale-90"><Copy className="w-3.5 h-3.5" /></button>
@@ -298,7 +292,7 @@ export default function Home() {
                 </div>
 
                 <div className="space-y-1">
-                  <label className="text-[10px] font-bold text-gray-500">Assunto <span className="text-red-500">*</span></label>
+                  <label className="text-[10px] font-bold text-gray-500 uppercase tracking-tighter">Assunto <span className="text-red-500">*</span></label>
                   <div className="p-3 bg-gray-50 border border-gray-200 rounded flex justify-between items-center text-[10px] font-semibold">
                     {formData.subject}
                     <button onClick={() => copyToClipboard(formData.subject, 'Assunto')} className="text-primary active:scale-90"><Copy className="w-3.5 h-3.5" /></button>
@@ -307,14 +301,14 @@ export default function Home() {
 
                 <div className="grid grid-cols-2 gap-3">
                   <div className="space-y-1">
-                    <label className="text-[10px] font-bold text-gray-500">Nick no jogo <span className="text-red-500">*</span></label>
+                    <label className="text-[10px] font-bold text-gray-500 uppercase tracking-tighter">Nick no jogo <span className="text-red-500">*</span></label>
                     <div className="p-3 bg-gray-50 border border-gray-200 rounded flex justify-between items-center text-[10px]">
                       {formData.nickname}
                       <button onClick={() => copyToClipboard(formData.nickname, 'Nickname')} className="text-primary active:scale-90"><Copy className="w-3.5 h-3.5" /></button>
                     </div>
                   </div>
                   <div className="space-y-1">
-                    <label className="text-[10px] font-bold text-gray-500">Número de ID <span className="text-red-500">*</span></label>
+                    <label className="text-[10px] font-bold text-gray-500 uppercase tracking-tighter">Número de ID <span className="text-red-500">*</span></label>
                     <div className="p-3 bg-gray-50 border border-gray-200 rounded flex justify-between items-center text-[10px]">
                       {formData.id}
                       <button onClick={() => copyToClipboard(formData.id, 'ID')} className="text-primary active:scale-90"><Copy className="w-3.5 h-3.5" /></button>
@@ -324,14 +318,14 @@ export default function Home() {
 
                 <div className="grid grid-cols-2 gap-3">
                   <div className="space-y-1">
-                    <label className="text-[10px] font-bold text-gray-500">Tempo de suspensão <span className="text-red-500">*</span></label>
+                    <label className="text-[10px] font-bold text-gray-500 uppercase tracking-tighter">Tempo de suspensão <span className="text-red-500">*</span></label>
                     <div className="p-3 bg-gray-50 border border-gray-200 rounded flex justify-between items-center text-[10px]">
                       {formData.suspensionTime}
                       <button onClick={() => copyToClipboard(formData.suspensionTime, 'Tempo')} className="text-primary active:scale-90"><Copy className="w-3.5 h-3.5" /></button>
                     </div>
                   </div>
                   <div className="space-y-1">
-                    <label className="text-[10px] font-bold text-gray-500">Data do ocorrido <span className="text-red-500">*</span></label>
+                    <label className="text-[10px] font-bold text-gray-500 uppercase tracking-tighter">Data do ocorrido <span className="text-red-500">*</span></label>
                     <div className="p-3 bg-gray-50 border border-gray-200 rounded flex justify-between items-center text-[10px]">
                       {formData.date}
                       <button onClick={() => copyToClipboard(formData.date, 'Data')} className="text-primary active:scale-90"><Copy className="w-3.5 h-3.5" /></button>
@@ -340,9 +334,9 @@ export default function Home() {
                 </div>
 
                 <div className="space-y-1">
-                  <label className="text-[10px] font-bold text-gray-500">Descrição <span className="text-red-500">*</span></label>
+                  <label className="text-[10px] font-bold text-gray-500 uppercase tracking-tighter">Descrição <span className="text-red-500">*</span></label>
                   <div className="relative">
-                    <div className="p-3 bg-white border border-gray-200 rounded min-h-[220px] text-[10px] leading-relaxed whitespace-pre-wrap font-medium">
+                    <div className="p-3 bg-white border border-gray-200 rounded min-h-[200px] text-[10px] leading-relaxed whitespace-pre-wrap font-medium overflow-y-auto max-h-[300px]">
                       {getFinalText()}
                     </div>
                     <button 
@@ -361,22 +355,22 @@ export default function Home() {
               <div className="p-5 tactical-card rounded-2xl border-primary/20 space-y-4">
                 <div className="flex items-center gap-3 text-primary">
                   <History className="w-5 h-5" />
-                  <h4 className="text-[10px] font-black uppercase tracking-widest italic">Tempo de Espera Estratégico</h4>
+                  <h4 className="text-[10px] font-black uppercase tracking-widest italic">Janela de Resposta</h4>
                 </div>
                 <div className="space-y-3">
                    <p className="text-[9px] text-muted-foreground font-medium uppercase leading-relaxed">
-                    A Garena leva em média <span className="text-white font-bold">7 dias</span> para responder. Algumas contas demoram até <span className="text-white font-bold">14 dias</span>. Paciência é a sua maior aliada agora.
+                    O suporte leva de <span className="text-white font-bold">7 a 14 dias</span> para analisar tickets complexos. Não abra outros tickets nesse período para não atrasar a sua fila.
                   </p>
                   <div className="p-3 bg-white/5 rounded-lg border border-white/5">
-                    <p className="text-[8px] text-primary font-black uppercase">Importante:</p>
-                    <p className="text-[9px] text-white/70 font-bold uppercase mt-1">A resposta chegará diretamente no e-mail: <span className="text-primary">{formData.email}</span>.</p>
+                    <p className="text-[8px] text-primary font-black uppercase">Fique atento:</p>
+                    <p className="text-[9px] text-white/70 font-bold uppercase mt-1">A resposta chegará no e-mail: <span className="text-primary">{formData.email || 'preenchido'}</span>.</p>
                   </div>
                 </div>
               </div>
 
               <div className="bg-yellow-600/20 border border-yellow-600/40 p-4 rounded-xl">
                  <p className="text-[9px] text-yellow-500 font-bold uppercase leading-tight">
-                  Garantia Ravena: Se em 8 dias a Garena não responder ou não resolver, devolvemos seu dinheiro integralmente.
+                  Garantia de Reembolso: Se em 8 dias não houver resposta ou resolução, devolvemos seu dinheiro integralmente.
                 </p>
               </div>
 
@@ -385,7 +379,7 @@ export default function Home() {
                 className="w-full h-14 bg-primary hover:bg-primary/90 text-white font-black uppercase tracking-widest rounded-xl shadow-xl shadow-primary/20 transition-all active:scale-95 text-[10px] flex items-center justify-center gap-3"
               >
                 <a href="https://ffsuporte.garena.com/support/tickets/new" target="_blank" rel="noopener noreferrer">
-                  ABRIR SITE OFICIAL DA GARENA <ExternalLink className="w-4 h-4" />
+                  ABRIR SITE OFICIAL DO SUPORTE <ExternalLink className="w-4 h-4" />
                 </a>
               </Button>
 
@@ -393,7 +387,7 @@ export default function Home() {
                 onClick={() => window.open('https://t.me/unbanstrategy', '_blank')}
                 className="w-full py-3 text-[9px] text-muted-foreground uppercase font-black tracking-[0.3em] hover:text-white transition-colors"
               >
-                [ TENHO DÚVIDAS - SUPORTE RAVENA ]
+                [ SUPORTE TÉCNICO RAVENA ]
               </button>
             </div>
           </div>
