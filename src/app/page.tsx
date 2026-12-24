@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -288,14 +289,6 @@ export default function Home() {
               </div>
               
               <div className="p-5 space-y-5">
-                {/* Cabeçalho da Garena */}
-                <div className="space-y-2">
-                  <label className="text-[10px] font-bold text-gray-500">Como podemos te ajudar? <span className="text-red-500">*</span></label>
-                  <div className="p-3 bg-white border border-gray-200 rounded text-[9px] font-medium text-gray-700 italic">
-                    Recebo a mensagem: Detectamos o uso de softwares/app/apk não-oficiais da Garena que violam nossos Termos de Serviço. Esta conta foi suspensa permanentemente.
-                  </div>
-                </div>
-
                 <div className="space-y-1">
                   <label className="text-[10px] font-bold text-gray-500">Requester <span className="text-red-500">*</span></label>
                   <div className="p-3 bg-gray-50 border border-gray-200 rounded flex justify-between items-center text-[10px] font-semibold">
