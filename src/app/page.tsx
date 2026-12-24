@@ -40,9 +40,24 @@ export default function Home() {
     date: '',
     facts: '',
     suspensionTime: 'Permanente',
-    // Assunto agora é fixo e estratégico
+    // Assunto fixo definido pela equipe
     subject: 'Solicitação de Verificação de Acesso à Conta'
   });
+
+  // Função para formatar data (DD/MM/AAAA) enquanto digita
+  const handleDateChange = (value: string) => {
+    const numericValue = value.replace(/\D/g, '');
+    let formattedDate = numericValue;
+    
+    if (numericValue.length > 2) {
+      formattedDate = `${numericValue.slice(0, 2)}/${numericValue.slice(2)}`;
+    }
+    if (numericValue.length > 4) {
+      formattedDate = `${numericValue.slice(0, 2)}/${numericValue.slice(2, 4)}/${numericValue.slice(4, 8)}`;
+    }
+    
+    setFormData({ ...formData, date: formattedDate });
+  };
 
   const getFinalText = () => {
     if (!selectedPrompt) return '';
@@ -74,7 +89,7 @@ export default function Home() {
     <main className="min-h-screen bg-background text-foreground flex flex-col items-center cyber-grid selection:bg-primary/30">
       <div className="scanline" />
       
-      {/* Header Focado em Recuperação */}
+      {/* Header */}
       <header className="w-full h-16 flex items-center justify-between px-6 sticky top-0 z-50 bg-background/60 backdrop-blur-xl border-b border-white/5">
         <div className="flex items-center gap-4">
           {step !== 'category' && (
@@ -140,7 +155,7 @@ export default function Home() {
           </div>
         )}
 
-        {/* Passo 2: Escolha da Estratégia (Prompt) */}
+        {/* Passo 2: Escolha da Estratégia */}
         {step === 'strategy' && selectedCategory && (
           <div className="space-y-4 px-6 animate-in fade-in slide-in-from-right-2 duration-500">
             <div className="bg-blue-600 text-white warning-banner rounded-lg">
@@ -149,7 +164,7 @@ export default function Home() {
             </div>
 
             <div className="py-2">
-              <h2 className="text-xl font-black text-white uppercase italic leading-none">Escolha seu<br/><span className="text-primary text-3xl">Modelo de Ticket</span></h2>
+              <h2 className="text-xl font-black text-white uppercase italic leading-none">Escolha seu<br/><span className="text-primary text-3xl">Modelo de Prompt</span></h2>
               <p className="text-[9px] text-muted-foreground uppercase font-bold tracking-widest mt-1">Selecione uma abordagem para o seu caso.</p>
             </div>
 
@@ -168,7 +183,7 @@ export default function Home() {
           </div>
         )}
 
-        {/* Passo 3: Preenchimento dos Dados Reais */}
+        {/* Passo 3: Preenchimento dos Dados */}
         {step === 'form' && (
           <div className="space-y-4 px-6 animate-in fade-in slide-in-from-right-2 duration-500 pb-20">
              <div className="danger-banner rounded-lg">
@@ -177,14 +192,15 @@ export default function Home() {
             </div>
 
             <div className="py-2">
-              <h2 className="text-xl font-black text-white uppercase italic leading-none">Dados para<br/><span className="text-primary text-3xl">Recuperação</span></h2>
+              <h2 className="text-xl font-black text-white uppercase italic leading-none">Dados da<br/><span className="text-primary text-3xl">Sua Conta</span></h2>
               <p className="text-[9px] text-muted-foreground uppercase font-bold tracking-widest mt-1">Preencha para estruturar seu ticket final.</p>
             </div>
             
             <div className="space-y-4">
               <div className="space-y-1.5">
-                <label className="text-[8px] font-black text-primary uppercase tracking-[0.2em] italic ml-1">E-mail de Contato (Para Resposta)</label>
+                <label className="text-[8px] font-black text-primary uppercase tracking-[0.2em] italic ml-1">E-mail de Contato</label>
                 <Input 
+                  type="email"
                   placeholder="E-mail que você tem acesso..."
                   className="h-12 bg-white/[0.03] border-white/5 rounded-xl px-4 text-xs focus:border-primary/50"
                   value={formData.email}
@@ -228,9 +244,10 @@ export default function Home() {
                   <div className="relative">
                     <Input 
                       placeholder="DD/MM/AAAA"
+                      maxLength={10}
                       className="h-12 bg-white/[0.03] border-white/5 rounded-xl px-4 text-xs focus:border-primary/50 pr-10"
                       value={formData.date}
-                      onChange={e => setFormData({...formData, date: e.target.value})}
+                      onChange={e => handleDateChange(e.target.value)}
                     />
                     <Calendar className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground opacity-30" />
                   </div>
@@ -258,20 +275,20 @@ export default function Home() {
           </div>
         )}
 
-        {/* Passo 4: Simulador Final e Envio */}
+        {/* Passo 4: Simulador Final */}
         {step === 'result' && (selectedCategory && selectedPrompt) && (
           <div className="space-y-4 px-6 animate-in zoom-in-95 duration-500 pb-20">
             <div className="bg-green-600 text-white warning-banner rounded-lg">
               <CheckCircle2 className="w-4 h-4 shrink-0" />
-              <span>Pronto! Replique os dados abaixo no site oficial da Garena.</span>
+              <span>Pronto! Replique os dados abaixo no site oficial do suporte.</span>
             </div>
 
             <div className="text-center py-2">
               <h2 className="text-xl font-black text-white uppercase italic leading-none">Guia de<br/><span className="text-primary text-3xl">Preenchimento</span></h2>
-              <p className="text-[8px] text-muted-foreground uppercase font-bold tracking-widest mt-1">Copie cada campo para o formulário oficial.</p>
+              <p className="text-[8px] text-muted-foreground uppercase font-bold tracking-widest mt-1">Copie cada campo para o formulário oficial da Garena.</p>
             </div>
 
-            {/* Simulação Visual do Suporte Garena */}
+            {/* Simulação Visual Garena */}
             <div className="bg-[#fcfcfc] rounded-2xl overflow-hidden shadow-2xl border border-black/10 text-[#333]">
               <div className="p-4 bg-white border-b border-gray-100 flex items-center justify-between">
                 <h3 className="text-[11px] font-bold text-gray-800">Novo Ticket de Suporte</h3>
@@ -284,7 +301,7 @@ export default function Home() {
               
               <div className="p-5 space-y-5">
                 <div className="space-y-1">
-                  <label className="text-[10px] font-bold text-gray-500 uppercase tracking-tighter">Requester (E-mail) <span className="text-red-500">*</span></label>
+                  <label className="text-[10px] font-bold text-gray-500 uppercase tracking-tighter">Requester (Seu E-mail) <span className="text-red-500">*</span></label>
                   <div className="p-3 bg-gray-50 border border-gray-200 rounded flex justify-between items-center text-[10px] font-semibold">
                     {formData.email}
                     <button onClick={() => copyToClipboard(formData.email, 'E-mail')} className="text-primary active:scale-90"><Copy className="w-3.5 h-3.5" /></button>
@@ -350,20 +367,20 @@ export default function Home() {
               </div>
             </div>
 
-            {/* Orientações Finais da Equipe Ravena */}
+            {/* Orientações */}
             <div className="space-y-3">
               <div className="p-5 tactical-card rounded-2xl border-primary/20 space-y-4">
                 <div className="flex items-center gap-3 text-primary">
                   <History className="w-5 h-5" />
-                  <h4 className="text-[10px] font-black uppercase tracking-widest italic">Janela de Resposta</h4>
+                  <h4 className="text-[10px] font-black uppercase tracking-widest italic">Processo de Recuperação</h4>
                 </div>
                 <div className="space-y-3">
                    <p className="text-[9px] text-muted-foreground font-medium uppercase leading-relaxed">
-                    O suporte leva de <span className="text-white font-bold">7 a 14 dias</span> para analisar tickets complexos. Não abra outros tickets nesse período para não atrasar a sua fila.
+                    O suporte leva de <span className="text-white font-bold">7 a 14 dias</span> para analisar tickets complexos. Não abra outros tickets nesse período.
                   </p>
                   <div className="p-3 bg-white/5 rounded-lg border border-white/5">
-                    <p className="text-[8px] text-primary font-black uppercase">Fique atento:</p>
-                    <p className="text-[9px] text-white/70 font-bold uppercase mt-1">A resposta chegará no e-mail: <span className="text-primary">{formData.email || 'preenchido'}</span>.</p>
+                    <p className="text-[8px] text-primary font-black uppercase">Importante:</p>
+                    <p className="text-[9px] text-white/70 font-bold uppercase mt-1">A resposta chegará no e-mail: <span className="text-primary">{formData.email || 'cadastrado'}</span>.</p>
                   </div>
                 </div>
               </div>
@@ -379,7 +396,7 @@ export default function Home() {
                 className="w-full h-14 bg-primary hover:bg-primary/90 text-white font-black uppercase tracking-widest rounded-xl shadow-xl shadow-primary/20 transition-all active:scale-95 text-[10px] flex items-center justify-center gap-3"
               >
                 <a href="https://ffsuporte.garena.com/support/tickets/new" target="_blank" rel="noopener noreferrer">
-                  ABRIR SITE OFICIAL DO SUPORTE <ExternalLink className="w-4 h-4" />
+                  ABRIR SITE OFICIAL DA GARENA <ExternalLink className="w-4 h-4" />
                 </a>
               </Button>
 
