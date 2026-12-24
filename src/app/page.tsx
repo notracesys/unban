@@ -38,6 +38,7 @@ export default function Home() {
     id: '',
     date: '',
     facts: '',
+    suspensionTime: 'Permanente',
     subject: 'Solicitação de Verificação de Acesso à Conta'
   });
 
@@ -71,7 +72,7 @@ export default function Home() {
     <main className="min-h-screen bg-background text-foreground flex flex-col items-center cyber-grid selection:bg-primary/30">
       <div className="scanline" />
       
-      {/* Header Direto */}
+      {/* Header Focado em Recuperação */}
       <header className="w-full h-16 flex items-center justify-between px-6 sticky top-0 z-50 bg-background/60 backdrop-blur-xl border-b border-white/5">
         <div className="flex items-center gap-4">
           {step !== 'category' && (
@@ -101,7 +102,7 @@ export default function Home() {
 
       <div className="w-full max-w-md flex-1 flex flex-col pt-4">
         
-        {/* Passo 1: Motivo */}
+        {/* Passo 1: Motivo do Banimento */}
         {step === 'category' && (
           <div className="space-y-4 px-6 animate-in fade-in slide-in-from-bottom-2 duration-500">
             <div className="warning-banner rounded-lg">
@@ -137,7 +138,7 @@ export default function Home() {
           </div>
         )}
 
-        {/* Passo 2: Escolha do Prompt */}
+        {/* Passo 2: Escolha da Estratégia (Prompt) */}
         {step === 'strategy' && selectedCategory && (
           <div className="space-y-4 px-6 animate-in fade-in slide-in-from-right-2 duration-500">
             <div className="bg-blue-600 text-white warning-banner rounded-lg">
@@ -146,8 +147,8 @@ export default function Home() {
             </div>
 
             <div className="py-2">
-              <h2 className="text-xl font-black text-white uppercase italic leading-none">Escolha o<br/><span className="text-primary text-3xl">Prompt</span></h2>
-              <p className="text-[9px] text-muted-foreground uppercase font-bold tracking-widest mt-1">Clique no texto que você quer usar no seu ticket.</p>
+              <h2 className="text-xl font-black text-white uppercase italic leading-none">Escolha o<br/><span className="text-primary text-3xl">Modelo de Texto</span></h2>
+              <p className="text-[9px] text-muted-foreground uppercase font-bold tracking-widest mt-1">Selecione uma abordagem para o seu ticket.</p>
             </div>
 
             <div className="grid gap-2 max-h-[65vh] overflow-y-auto pr-1 custom-scrollbar pb-20">
@@ -165,27 +166,37 @@ export default function Home() {
           </div>
         )}
 
-        {/* Passo 3: Dados Pessoais */}
+        {/* Passo 3: Preenchimento dos Dados Reais */}
         {step === 'form' && (
           <div className="space-y-4 px-6 animate-in fade-in slide-in-from-right-2 duration-500 pb-20">
              <div className="danger-banner rounded-lg">
               <ShieldAlert className="w-4 h-4 shrink-0" />
-              <span>Cuidado: Se colocar dados errados, a Garena vai ignorar seu pedido.</span>
+              <span>Atenção: Use dados 100% reais ou o pedido será ignorado.</span>
             </div>
 
             <div className="py-2">
-              <h2 className="text-xl font-black text-white uppercase italic leading-none">Seus Dados da<br/><span className="text-primary text-3xl">Conta</span></h2>
-              <p className="text-[9px] text-muted-foreground uppercase font-bold tracking-widest mt-1">Essas informações vão preencher o texto escolhido.</p>
+              <h2 className="text-xl font-black text-white uppercase italic leading-none">Dados para<br/><span className="text-primary text-3xl">o Ticket</span></h2>
+              <p className="text-[9px] text-muted-foreground uppercase font-bold tracking-widest mt-1">Essas informações vão preencher o seu texto final.</p>
             </div>
             
             <div className="space-y-4">
               <div className="space-y-1.5">
-                <label className="text-[8px] font-black text-primary uppercase tracking-[0.2em] italic ml-1">Seu E-mail de Contato</label>
+                <label className="text-[8px] font-black text-primary uppercase tracking-[0.2em] italic ml-1">E-mail de Contato (Válido)</label>
                 <Input 
-                  placeholder="E-mail onde quer receber a resposta..."
+                  placeholder="E-mail para receber a resposta..."
                   className="h-12 bg-white/[0.03] border-white/5 rounded-xl px-4 text-xs focus:border-primary/50"
                   value={formData.email}
                   onChange={e => setFormData({...formData, email: e.target.value})}
+                />
+              </div>
+
+              <div className="space-y-1.5">
+                <label className="text-[8px] font-black text-primary uppercase tracking-[0.2em] italic ml-1">Assunto do Ticket</label>
+                <Input 
+                  placeholder="Ex: Verificação referente ao acesso da conta"
+                  className="h-12 bg-white/[0.03] border-white/5 rounded-xl px-4 text-xs focus:border-primary/50"
+                  value={formData.subject}
+                  onChange={e => setFormData({...formData, subject: e.target.value})}
                 />
               </div>
 
@@ -210,20 +221,31 @@ export default function Home() {
                 </div>
               </div>
 
-              <div className="space-y-1.5">
-                <label className="text-[8px] font-black text-primary uppercase tracking-[0.2em] italic ml-1">Data do Banimento</label>
-                <Input 
-                  placeholder="DD/MM/AAAA"
-                  className="h-12 bg-white/[0.03] border-white/5 rounded-xl px-4 text-xs focus:border-primary/50"
-                  value={formData.date}
-                  onChange={e => setFormData({...formData, date: e.target.value})}
-                />
+              <div className="grid grid-cols-2 gap-3">
+                <div className="space-y-1.5">
+                  <label className="text-[8px] font-black text-primary uppercase tracking-[0.2em] italic ml-1">Tempo de Suspensão</label>
+                  <Input 
+                    placeholder="Ex: Permanente"
+                    className="h-12 bg-white/[0.03] border-white/5 rounded-xl px-4 text-xs focus:border-primary/50"
+                    value={formData.suspensionTime}
+                    onChange={e => setFormData({...formData, suspensionTime: e.target.value})}
+                  />
+                </div>
+                <div className="space-y-1.5">
+                  <label className="text-[8px] font-black text-primary uppercase tracking-[0.2em] italic ml-1">Data do Ocorrido</label>
+                  <Input 
+                    placeholder="DD/MM/AAAA"
+                    className="h-12 bg-white/[0.03] border-white/5 rounded-xl px-4 text-xs focus:border-primary/50"
+                    value={formData.date}
+                    onChange={e => setFormData({...formData, date: e.target.value})}
+                  />
+                </div>
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-[8px] font-black text-primary uppercase tracking-[0.2em] italic ml-1">O que aconteceu?</label>
+                <label className="text-[8px] font-black text-primary uppercase tracking-[0.2em] italic ml-1">Relato dos Fatos (O que aconteceu?)</label>
                 <Textarea 
-                  placeholder="Conte o que você estava fazendo antes de ser banido..."
+                  placeholder="Conte com suas palavras o que você estava fazendo antes de ser banido..."
                   className="min-h-[100px] bg-white/[0.03] border-white/5 rounded-xl p-4 text-[10px] leading-relaxed resize-none focus:border-primary/50"
                   value={formData.facts}
                   onChange={e => setFormData({...formData, facts: e.target.value})}
@@ -232,92 +254,136 @@ export default function Home() {
 
               <Button 
                 onClick={() => setStep('result')}
-                disabled={!formData.nickname || !formData.id || !formData.date || !formData.facts}
+                disabled={!formData.nickname || !formData.id || !formData.date || !formData.facts || !formData.email}
                 className="w-full h-14 bg-primary hover:bg-primary/90 text-white font-black uppercase tracking-widest rounded-xl shadow-lg shadow-primary/20 transition-all active:scale-95 disabled:opacity-20 text-[10px]"
               >
-                MONTAR MEU TICKET AGORA
+                ESTRUTURAR MEU TICKET AGORA
               </Button>
             </div>
           </div>
         )}
 
-        {/* Passo 4: Resultado Final */}
-        {step === 'result' && (
+        {/* Passo 4: Simulador Final e Envio */}
+        {step === 'result' && (selectedCategory && selectedPrompt) && (
           <div className="space-y-4 px-6 animate-in zoom-in-95 duration-500 pb-20">
             <div className="bg-green-600 text-white warning-banner rounded-lg">
               <CheckCircle2 className="w-4 h-4 shrink-0" />
-              <span>Tudo certo! Copie as informações abaixo para o suporte oficial.</span>
+              <span>Pronto! Replique os dados abaixo no site oficial da Garena.</span>
             </div>
 
             <div className="text-center py-2">
-              <h2 className="text-xl font-black text-white uppercase italic leading-none">Seu Ticket<br/><span className="text-primary text-3xl">Pronto</span></h2>
-              <p className="text-[8px] text-muted-foreground uppercase font-bold tracking-widest mt-1">Siga os passos abaixo para enviar para a Garena.</p>
+              <h2 className="text-xl font-black text-white uppercase italic leading-none">Guia de<br/><span className="text-primary text-3xl">Preenchimento</span></h2>
+              <p className="text-[8px] text-muted-foreground uppercase font-bold tracking-widest mt-1">Copie campo por campo para não errar.</p>
             </div>
 
-            {/* Simulação Visual do Suporte */}
-            <div className="bg-[#f4f4f4] rounded-2xl overflow-hidden shadow-2xl border border-black/10 text-gray-800">
-              <div className="p-4 bg-white border-b border-gray-200 flex items-center justify-between">
-                <h3 className="text-xs font-black uppercase tracking-tighter">Página de Suporte Garena</h3>
-                <span className="text-[10px] text-gray-400">Modelo Mobile</span>
+            {/* Simulação Visual do Suporte Garena */}
+            <div className="bg-[#fcfcfc] rounded-2xl overflow-hidden shadow-2xl border border-black/10 text-[#333]">
+              <div className="p-4 bg-white border-b border-gray-100 flex items-center justify-between">
+                <h3 className="text-[11px] font-bold text-gray-800">Novo Ticket de Suporte</h3>
+                <div className="flex gap-1">
+                  <div className="w-2 h-2 rounded-full bg-red-400" />
+                  <div className="w-2 h-2 rounded-full bg-yellow-400" />
+                  <div className="w-2 h-2 rounded-full bg-green-400" />
+                </div>
               </div>
-              <div className="p-5 space-y-4">
+              
+              <div className="p-5 space-y-5">
+                {/* Cabeçalho da Garena */}
+                <div className="space-y-2">
+                  <label className="text-[10px] font-bold text-gray-500">Como podemos te ajudar? <span className="text-red-500">*</span></label>
+                  <div className="p-3 bg-white border border-gray-200 rounded text-[9px] font-medium text-gray-700 italic">
+                    Recebo a mensagem: Detectamos o uso de softwares/app/apk não-oficiais da Garena que violam nossos Termos de Serviço. Esta conta foi suspensa permanentemente.
+                  </div>
+                </div>
+
                 <div className="space-y-1">
-                  <label className="text-[9px] font-black uppercase text-gray-400">Assunto <span className="text-red-500">*</span></label>
-                  <div className="p-3 bg-gray-100 border border-gray-200 rounded-lg flex justify-between items-center text-[10px] font-bold">
+                  <label className="text-[10px] font-bold text-gray-500">Requester <span className="text-red-500">*</span></label>
+                  <div className="p-3 bg-gray-50 border border-gray-200 rounded flex justify-between items-center text-[10px] font-semibold">
+                    {formData.email}
+                    <button onClick={() => copyToClipboard(formData.email, 'E-mail')} className="text-primary active:scale-90"><Copy className="w-3.5 h-3.5" /></button>
+                  </div>
+                </div>
+
+                <div className="space-y-1">
+                  <label className="text-[10px] font-bold text-gray-500">Assunto <span className="text-red-500">*</span></label>
+                  <div className="p-3 bg-gray-50 border border-gray-200 rounded flex justify-between items-center text-[10px] font-semibold">
                     {formData.subject}
-                    <button onClick={() => copyToClipboard(formData.subject, 'Assunto')} className="text-pink-600 active:scale-90"><Copy className="w-4 h-4" /></button>
+                    <button onClick={() => copyToClipboard(formData.subject, 'Assunto')} className="text-primary active:scale-90"><Copy className="w-3.5 h-3.5" /></button>
                   </div>
                 </div>
 
                 <div className="grid grid-cols-2 gap-3">
                   <div className="space-y-1">
-                    <label className="text-[9px] font-black uppercase text-gray-400">Nickname <span className="text-red-500">*</span></label>
-                    <div className="p-3 bg-gray-100 border border-gray-200 rounded-lg text-[10px]">{formData.nickname}</div>
+                    <label className="text-[10px] font-bold text-gray-500">Nick no jogo <span className="text-red-500">*</span></label>
+                    <div className="p-3 bg-gray-50 border border-gray-200 rounded flex justify-between items-center text-[10px]">
+                      {formData.nickname}
+                      <button onClick={() => copyToClipboard(formData.nickname, 'Nickname')} className="text-primary active:scale-90"><Copy className="w-3.5 h-3.5" /></button>
+                    </div>
                   </div>
                   <div className="space-y-1">
-                    <label className="text-[9px] font-black uppercase text-gray-400">ID <span className="text-red-500">*</span></label>
-                    <div className="p-3 bg-gray-100 border border-gray-200 rounded-lg text-[10px]">{formData.id}</div>
+                    <label className="text-[10px] font-bold text-gray-500">Número de ID <span className="text-red-500">*</span></label>
+                    <div className="p-3 bg-gray-50 border border-gray-200 rounded flex justify-between items-center text-[10px]">
+                      {formData.id}
+                      <button onClick={() => copyToClipboard(formData.id, 'ID')} className="text-primary active:scale-90"><Copy className="w-3.5 h-3.5" /></button>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-2 gap-3">
+                  <div className="space-y-1">
+                    <label className="text-[10px] font-bold text-gray-500">Tempo de suspensão <span className="text-red-500">*</span></label>
+                    <div className="p-3 bg-gray-50 border border-gray-200 rounded flex justify-between items-center text-[10px]">
+                      {formData.suspensionTime}
+                      <button onClick={() => copyToClipboard(formData.suspensionTime, 'Tempo')} className="text-primary active:scale-90"><Copy className="w-3.5 h-3.5" /></button>
+                    </div>
+                  </div>
+                  <div className="space-y-1">
+                    <label className="text-[10px] font-bold text-gray-500">Data do ocorrido <span className="text-red-500">*</span></label>
+                    <div className="p-3 bg-gray-50 border border-gray-200 rounded flex justify-between items-center text-[10px]">
+                      {formData.date}
+                      <button onClick={() => copyToClipboard(formData.date, 'Data')} className="text-primary active:scale-90"><Copy className="w-3.5 h-3.5" /></button>
+                    </div>
                   </div>
                 </div>
 
                 <div className="space-y-1">
-                  <label className="text-[9px] font-black uppercase text-gray-400">Descrição <span className="text-red-500">*</span></label>
+                  <label className="text-[10px] font-bold text-gray-500">Descrição <span className="text-red-500">*</span></label>
                   <div className="relative">
-                    <div className="p-3 bg-gray-50 border border-gray-300 rounded-lg min-h-[180px] text-[10px] leading-relaxed whitespace-pre-wrap">
+                    <div className="p-3 bg-white border border-gray-200 rounded min-h-[220px] text-[10px] leading-relaxed whitespace-pre-wrap font-medium">
                       {getFinalText()}
                     </div>
                     <button 
                       onClick={() => copyToClipboard(getFinalText(), 'Descrição')}
-                      className="absolute bottom-3 right-3 bg-pink-600 hover:bg-pink-700 text-white text-[9px] h-8 px-4 font-black uppercase rounded-full shadow-lg flex items-center gap-2 active:scale-95"
+                      className="absolute bottom-3 right-3 bg-primary hover:bg-primary/90 text-white text-[9px] h-8 px-4 font-black uppercase rounded-full shadow-lg flex items-center gap-2 active:scale-95 transition-all"
                     >
-                      COPIAR TEXTO <Copy className="w-3 h-3" />
+                      COPIAR DESCRIÇÃO <Copy className="w-3 h-3" />
                     </button>
                   </div>
                 </div>
               </div>
             </div>
 
-            {/* Orientações Finais */}
+            {/* Orientações Finais da Equipe Ravena */}
             <div className="space-y-3">
               <div className="p-5 tactical-card rounded-2xl border-primary/20 space-y-4">
                 <div className="flex items-center gap-3 text-primary">
                   <History className="w-5 h-5" />
-                  <h4 className="text-[10px] font-black uppercase tracking-widest italic">Tempo de Espera</h4>
+                  <h4 className="text-[10px] font-black uppercase tracking-widest italic">Tempo de Espera Estratégico</h4>
                 </div>
                 <div className="space-y-3">
                    <p className="text-[9px] text-muted-foreground font-medium uppercase leading-relaxed">
-                    A Garena leva em média <span className="text-white font-bold">7 dias</span> para responder. Algumas contas demoram até <span className="text-white font-bold">14 dias</span>. Aguardar é o segredo do sucesso.
+                    A Garena leva em média <span className="text-white font-bold">7 dias</span> para responder. Algumas contas demoram até <span className="text-white font-bold">14 dias</span>. Paciência é a sua maior aliada agora.
                   </p>
                   <div className="p-3 bg-white/5 rounded-lg border border-white/5">
                     <p className="text-[8px] text-primary font-black uppercase">Importante:</p>
-                    <p className="text-[9px] text-white/70 font-bold uppercase mt-1">Verifique seu e-mail ({formData.email}) diariamente.</p>
+                    <p className="text-[9px] text-white/70 font-bold uppercase mt-1">A resposta chegará diretamente no e-mail: <span className="text-primary">{formData.email}</span>.</p>
                   </div>
                 </div>
               </div>
 
               <div className="bg-yellow-600/20 border border-yellow-600/40 p-4 rounded-xl">
                  <p className="text-[9px] text-yellow-500 font-bold uppercase leading-tight">
-                  Garantia Ravena: Se em 8 dias a Garena não responder ou não resolver, devolvemos seu dinheiro.
+                  Garantia Ravena: Se em 8 dias a Garena não responder ou não resolver, devolvemos seu dinheiro integralmente.
                 </p>
               </div>
 
