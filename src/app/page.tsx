@@ -244,10 +244,6 @@ export default function Home() {
                 <h3 className="text-lg font-bold flex items-center gap-2">Como podemos te ajudar? <span className="text-gray-400 text-xs font-normal">ⓘ</span></h3>
               </div>
               <div className="p-6 space-y-6">
-                <div className="p-4 bg-gray-50 border border-gray-200 rounded-lg text-xs leading-relaxed text-gray-600">
-                  Recebo a mensagem: Detectamos o uso de softwares/app/apk não-oficiais da Garena que violam nossos Termos de Serviço. Esta conta foi suspensa permanentemente.
-                </div>
-                
                 <div className="space-y-6 text-xs">
                   <div className="space-y-2">
                     <label className="font-bold flex items-center justify-between">Requester <span className="text-red-500">*</span></label>
