@@ -129,6 +129,15 @@ export default function Home() {
         
         {step === 'category' && (
           <div className="space-y-4 px-6 animate-in fade-in slide-in-from-bottom-2 duration-500">
+            <Button 
+              asChild
+              className="w-full h-12 bg-destructive hover:bg-destructive/90 text-white font-black uppercase tracking-widest rounded-xl shadow-lg transition-all active:scale-95 text-[10px] flex items-center justify-center gap-3"
+            >
+              <a href="https://ffsuporte.garena.com/support/tickets/new" target="_blank" rel="noopener noreferrer">
+                ABRIR SITE OFICIAL GARENA <ExternalLink className="w-4 h-4" />
+              </a>
+            </Button>
+
             <div className="warning-banner rounded-lg">
               <AlertTriangle className="w-4 h-4 shrink-0" />
               <span>Aviso: Selecione o motivo do banimento para liberar os prompts.</span>
