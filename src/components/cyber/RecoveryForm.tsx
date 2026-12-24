@@ -19,17 +19,12 @@ import {
   FileText, 
   Send, 
   CheckCircle2, 
-  AlertCircle,
   Loader2,
-  Sparkles,
   Lock,
-  Terminal,
   Activity,
   MessageCircle,
   Clock,
   ShieldCheck,
-  ClipboardCheck,
-  Info,
   ShieldAlert
 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
@@ -58,7 +53,7 @@ export function RecoveryForm({ lang }: { lang: string }) {
     }
     
     setLoading(true);
-    // Simula o processamento da auditoria
+    // Simula o processamento da auditoria manual pela equipe da Ravena
     setTimeout(() => {
       setLoading(false);
       setSubmitted(true);
@@ -81,20 +76,20 @@ export function RecoveryForm({ lang }: { lang: string }) {
             <h2 className="text-3xl font-black text-white uppercase italic tracking-tighter mb-2 text-glow">
               RELATÓRIO RECEBIDO
             </h2>
-            <p className="text-[10px] text-muted-foreground uppercase tracking-[0.2em] font-bold">Auditoria Técnica em Andamento</p>
+            <p className="text-[10px] text-muted-foreground uppercase tracking-[0.2em] font-bold">Auditoria Técnica Ravena Iniciada</p>
           </div>
 
           <div className="space-y-8">
             <div className="p-6 bg-white/[0.02] border border-white/10 rounded-3xl space-y-6">
               <div className="space-y-4">
                 <p className="text-sm text-white font-medium leading-relaxed">
-                  A <span className="text-primary font-black">Equipe do Gaspar</span> recebeu seus dados e vai gerar um modelo de ticket <span className="text-primary font-bold">100% estruturado</span> para você enviar ao suporte.
+                  A <span className="text-primary font-black">Equipe da Ravena</span> recebeu seus dados e vai gerar um modelo de ticket <span className="text-primary font-bold">100% estruturado</span> para você enviar ao suporte.
                 </p>
                 
                 <div className="flex items-start gap-3 p-4 bg-primary/5 border border-primary/20 rounded-2xl">
                   <Mail className="w-5 h-5 text-primary shrink-0" />
                   <p className="text-xs text-muted-foreground leading-relaxed">
-                    Fique atento! Assim que o suporte responder, você receberá todas as instruções e o protocolo de contra-resposta diretamente no seu e-mail cadastrado.
+                    Assim que nossa equipe concluir a análise e estruturar sua defesa, você receberá o protocolo completo e as instruções de contra-resposta diretamente no e-mail cadastrado.
                   </p>
                 </div>
               </div>
@@ -105,15 +100,15 @@ export function RecoveryForm({ lang }: { lang: string }) {
                   <span className="text-[11px] text-white/80 font-bold uppercase tracking-widest">Prazos Estratégicos</span>
                 </div>
                 <p className="text-[11px] text-muted-foreground leading-relaxed">
-                  • O tempo mínimo de resposta do suporte é de <span className="text-white font-bold">7 dias</span>.<br/>
-                  • Tivemos casos de sucesso onde a conta foi recuperada em <span className="text-white font-bold">14 dias</span>. A paciência é parte fundamental do método.
+                  • O tempo mínimo de resposta do suporte oficial é de <span className="text-white font-bold">7 dias</span>.<br/>
+                  • Temos registros de sucesso onde a conta foi recuperada em <span className="text-white font-bold">14 dias</span>. A paciência e o silêncio estratégico são fundamentais.
                 </p>
               </div>
 
               <div className="p-4 bg-primary/10 border border-primary/30 rounded-2xl flex items-center gap-3">
                 <ShieldAlert className="w-5 h-5 text-primary" />
                 <p className="text-[10px] text-primary font-black uppercase leading-tight tracking-wider">
-                  GARANTIA TOTAL: Se em 8 dias a conta não for desbanida, devolvemos seu dinheiro integralmente.
+                  GARANTIA RAVENA: Se em 8 dias a conta não for desbanida, devolvemos seu investimento integralmente.
                 </p>
               </div>
             </div>
@@ -147,12 +142,12 @@ export function RecoveryForm({ lang }: { lang: string }) {
         <div className="flex items-center gap-2 mb-1">
           <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
           <span className="text-[9px] font-black text-primary uppercase tracking-[0.4em] block text-glow">
-            PROTOCOLO DE AUDITORIA V.4.0
+            PROTOCOLO RAVENA V.4.0
           </span>
         </div>
         <h2 className="text-2xl font-black text-white uppercase italic tracking-tight leading-tight">Prepare sua Recuperação</h2>
         <p className="text-[10px] text-muted-foreground font-medium uppercase leading-relaxed max-w-xs">
-          Nossa equipe analisará seu caso individualmente. Preencha os dados com 100% de veracidade.
+          Nossa equipe analisará seu caso manualmente. Preencha os dados com 100% de veracidade.
         </p>
       </div>
 
@@ -161,12 +156,12 @@ export function RecoveryForm({ lang }: { lang: string }) {
         {/* Categoria do Banimento */}
         <div className="space-y-4 group">
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center text-primary group-focus-within:bg-primary transition-all">
+            <div className="w-8 h-8 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center text-primary">
               <ShieldCheck className="w-4 h-4" />
             </div>
             <div className="flex flex-col">
               <h3 className="text-xs font-black text-white uppercase italic tracking-tight">Tipo de Restrição</h3>
-              <p className="text-[9px] text-muted-foreground font-medium opacity-60 uppercase tracking-tighter">Como a plataforma identificou você?</p>
+              <p className="text-[9px] text-muted-foreground font-medium opacity-60 uppercase tracking-tighter">Motivo informado pela plataforma.</p>
             </div>
           </div>
           <Select onValueChange={(v) => setFormData({...formData, banType: v})}>
@@ -191,7 +186,7 @@ export function RecoveryForm({ lang }: { lang: string }) {
             </div>
             <div className="flex flex-col">
               <h3 className="text-xs font-black text-white uppercase italic tracking-tight">E-mail de Contato</h3>
-              <p className="text-[9px] text-muted-foreground font-medium opacity-60 uppercase tracking-tighter">Onde você receberá seu ticket estruturado.</p>
+              <p className="text-[9px] text-muted-foreground font-medium opacity-60 uppercase tracking-tighter">Onde você receberá a análise da Ravena.</p>
             </div>
           </div>
           <Input 
@@ -281,12 +276,12 @@ export function RecoveryForm({ lang }: { lang: string }) {
             </div>
             <div className="flex flex-col">
               <h3 className="text-xs font-black text-white uppercase italic tracking-tight">Relato dos Fatos</h3>
-              <p className="text-[9px] text-muted-foreground font-medium opacity-60 uppercase tracking-tighter">O que aconteceu? Dispositivo, aplicativos, etc.</p>
+              <p className="text-[9px] text-muted-foreground font-medium opacity-60 uppercase tracking-tighter">O que realmente aconteceu?</p>
             </div>
           </div>
           <Textarea 
             required
-            placeholder="Descreva detalhadamente o ocorrido para nossa equipe técnica..."
+            placeholder="Descreva detalhadamente o ocorrido (dispositivo, apps abertos, última partida)..."
             className="min-h-[160px] bg-white/[0.03] border-white/10 focus:border-primary/50 text-white rounded-xl p-6 text-xs leading-relaxed transition-all resize-none font-medium"
             value={formData.reason}
             onChange={e => setFormData({...formData, reason: e.target.value})}
@@ -303,14 +298,14 @@ export function RecoveryForm({ lang }: { lang: string }) {
             {loading ? (
               <> <Loader2 className="w-5 h-5 animate-spin" /> PROCESSANDO AUDITORIA... </>
             ) : (
-              <> <Send className="w-4 h-4" /> ENVIAR PARA A EQUIPE DO GASPAR </>
+              <> <Send className="w-4 h-4" /> ENVIAR PARA A EQUIPE DA RAVENA </>
             )}
           </Button>
           <div className="mt-4 flex flex-col items-center gap-1">
              <div className="flex items-center gap-2 opacity-30">
               <Activity className="w-3 h-3 text-primary" />
               <span className="text-[8px] text-muted-foreground font-bold uppercase tracking-widest">
-                Data Transmission Secured // 256-bit AES
+                Data Transmission Secured // RAVENA-AES
               </span>
             </div>
           </div>

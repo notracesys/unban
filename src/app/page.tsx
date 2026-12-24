@@ -7,8 +7,7 @@ import {
   Activity,
   ArrowDown,
   Info,
-  Lock,
-  ChevronRight
+  Lock
 } from 'lucide-react';
 import { translations, type Language } from '@/lib/translations';
 import { SupportWidget } from '@/components/cyber/SupportWidget';
@@ -36,7 +35,7 @@ export default function Home() {
               <div className="w-32 h-32 bg-black/40 border border-white/10 rounded-[3rem] flex items-center justify-center relative z-10 pink-glow backdrop-blur-2xl animate-float overflow-hidden shadow-[0_0_60px_rgba(236,72,153,0.4)]">
                 <Image 
                   src="/logo.png" 
-                  alt="Logo" 
+                  alt="Logo Equipe Ravena" 
                   fill
                   className="relative z-20 object-cover drop-shadow-[0_0_20px_rgba(236,72,153,0.8)] transition-transform duration-500 group-hover:scale-110"
                 />
@@ -70,25 +69,25 @@ export default function Home() {
             <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
               <Info className="w-5 h-5" />
             </div>
-            <h3 className="text-base font-black uppercase tracking-wider italic">Como usar o Gerador</h3>
+            <h3 className="text-base font-black uppercase tracking-wider italic">Como funciona a Auditoria</h3>
           </div>
           <div className="grid gap-4">
             <div className="flex gap-4 p-4 rounded-2xl bg-white/[0.02] border border-white/5 items-start">
               <span className="w-6 h-6 rounded-lg bg-primary/20 flex items-center justify-center text-primary font-black text-xs shrink-0">1</span>
               <p className="text-[11px] text-muted-foreground font-medium leading-relaxed">
-                Preencha o formulário abaixo com os dados reais da sua conta. <span className="text-white font-bold">Não omita fatos</span>, pois a IA usará isso para personalizar seu ticket.
+                Preencha o formulário abaixo com os dados reais da sua conta. <span className="text-white font-bold">A veracidade dos fatos</span> é o que permite nossa equipe técnica agir.
               </p>
             </div>
             <div className="flex gap-4 p-4 rounded-2xl bg-white/[0.02] border border-white/5 items-start">
               <span className="w-6 h-6 rounded-lg bg-primary/20 flex items-center justify-center text-primary font-black text-xs shrink-0">2</span>
               <p className="text-[11px] text-muted-foreground font-medium leading-relaxed">
-                Após o envio, você receberá <span className="text-white font-bold">2 protocolos agressivos</span>. O primeiro para envio imediato e o segundo para caso receba resposta automática.
+                Após o envio, a <span className="text-white font-bold">Equipe da Ravena</span> iniciará a auditoria do seu caso para estruturar o ticket de contestação perfeito.
               </p>
             </div>
             <div className="flex gap-4 p-4 rounded-2xl bg-white/[0.02] border border-white/5 items-start">
               <span className="w-6 h-6 rounded-lg bg-primary/20 flex items-center justify-center text-primary font-black text-xs shrink-0">3</span>
               <p className="text-[11px] text-muted-foreground font-medium leading-relaxed">
-                Copie os textos e envie no suporte oficial seguindo os prazos estratégicos de <span className="text-primary font-bold">7 a 14 dias</span>.
+                Você receberá as instruções estratégicas e o modelo de ticket no seu e-mail. Respeite o prazo de <span className="text-primary font-bold">7 a 14 dias</span> para o suporte.
               </p>
             </div>
           </div>
@@ -109,7 +108,7 @@ export default function Home() {
               <h3 className="text-xl font-black uppercase tracking-wider italic">Segurança & Garantia</h3>
             </div>
             <p className="text-xs text-muted-foreground leading-relaxed font-medium max-w-md mx-auto">
-              Seus dados são protegidos por criptografia de ponta a ponta. A veracidade das informações é o que garante sua recuperação.
+              Seus dados são protegidos por criptografia de ponta a ponta. A auditoria é realizada manualmente por especialistas da Ravena.
             </p>
             <div className="inline-flex items-center gap-3 px-6 py-3 bg-primary/10 border border-primary/20 rounded-2xl text-primary font-black text-xs uppercase tracking-[0.2em] pink-glow">
               <Activity className="w-4 h-4" />
@@ -121,7 +120,7 @@ export default function Home() {
 
       <footer className="w-full border-t border-white/5 py-16 flex flex-col items-center opacity-30">
         <span className="text-[10px] text-muted-foreground tracking-[0.5em] font-black uppercase px-6 text-center">
-          © 2024 UNBAN STRATEGY // GASPAR ELITE SYSTEMS
+          © 2024 UNBAN STRATEGY // RAVENA ELITE SYSTEMS
         </span>
       </footer>
       

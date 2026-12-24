@@ -1,12 +1,13 @@
+
 # Unban Strategy - Strategic Recovery
 
-Sistema de recuperação estratégica de contas desenvolvido pela Equipe do Gaspar.
+Sistema de recuperação estratégica de contas desenvolvido pela Equipe da Ravena.
 
 ## 🛠 Tecnologias
 - Next.js (App Router)
 - Tailwind CSS
 - Lucide React
-- Genkit (IA)
+- Genkit (IA) - *Desativado para fluxo manual*
 
 ## 🚀 Como fazer Push para o GitHub
 Se o Git falhar sem pedir sua senha ou token, é porque há uma credencial antiga salva. Para corrigir, siga estes passos:
