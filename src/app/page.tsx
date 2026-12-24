@@ -14,7 +14,11 @@ import {
   Info,
   Lock,
   Activity,
-  AlertTriangle
+  AlertTriangle,
+  Swords,
+  Bug,
+  Banknote,
+  HelpCircle
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -53,6 +57,17 @@ export default function Home() {
   const copyToClipboard = (text: string, label: string) => {
     navigator.clipboard.writeText(text);
     toast({ title: 'Copiado!', description: `${label} pronto para colar.` });
+  };
+
+  const getIconForCategory = (iconName: string) => {
+    switch (iconName) {
+      case 'Terminal': return <Terminal className="w-5 h-5" />;
+      case 'Swords': return <Swords className="w-5 h-5" />;
+      case 'Bug': return <Bug className="w-5 h-5" />;
+      case 'Banknote': return <Banknote className="w-5 h-5" />;
+      case 'HelpCircle': return <HelpCircle className="w-5 h-5" />;
+      default: return <Terminal className="w-5 h-5" />;
+    }
   };
 
   return (
@@ -110,7 +125,7 @@ export default function Home() {
                 >
                   <div className="flex items-center gap-4">
                     <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary">
-                      <Terminal className="w-5 h-5" />
+                      {getIconForCategory(data.icon)}
                     </div>
                     <span className="text-xs font-black uppercase italic tracking-tight text-white/90">{data.title}</span>
                   </div>
@@ -128,7 +143,7 @@ export default function Home() {
               <h2 className="text-xl font-black text-white uppercase italic">Escolha sua <span className="text-primary">Estratégia</span></h2>
               <p className="text-[10px] text-muted-foreground uppercase font-bold tracking-wider">Protocolos agressivos da Equipe Ravena.</p>
             </div>
-            <div className="grid gap-3">
+            <div className="grid gap-3 max-h-[60vh] overflow-y-auto pr-2 custom-scrollbar">
               {PROMPTS[selectedCategory].map((p) => (
                 <button 
                   key={p.id}
