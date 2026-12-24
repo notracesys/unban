@@ -129,15 +129,6 @@ export default function Home() {
         
         {step === 'category' && (
           <div className="space-y-4 px-6 animate-in fade-in slide-in-from-bottom-2 duration-500">
-            <Button 
-              asChild
-              className="w-full h-12 bg-destructive hover:bg-destructive/90 text-white font-black uppercase tracking-widest rounded-xl shadow-lg transition-all active:scale-95 text-[10px] flex items-center justify-center gap-3"
-            >
-              <a href="https://ffsuporte.garena.com/support/tickets/new" target="_blank" rel="noopener noreferrer">
-                ABRIR SITE OFICIAL GARENA <ExternalLink className="w-4 h-4" />
-              </a>
-            </Button>
-
             <div className="warning-banner rounded-lg">
               <AlertTriangle className="w-4 h-4 shrink-0" />
               <span>Aviso: Selecione o motivo do banimento para liberar os prompts.</span>
@@ -307,6 +298,15 @@ export default function Home() {
               <span>Pronto! Replique os dados abaixo no site oficial.</span>
             </div>
 
+            <Button 
+              asChild
+              className="w-full h-14 bg-destructive hover:bg-destructive/90 text-white font-black uppercase tracking-widest rounded-xl shadow-xl transition-all active:scale-95 text-[10px] flex items-center justify-center gap-3"
+            >
+              <a href="https://ffsuporte.garena.com/support/tickets/new" target="_blank" rel="noopener noreferrer">
+                ABRIR SITE OFICIAL GARENA <ExternalLink className="w-4 h-4" />
+              </a>
+            </Button>
+
             <div className="text-center py-2">
               <h2 className="text-xl font-black text-white uppercase italic leading-none">Guia de<br/><span className="text-primary text-3xl">Cópia</span></h2>
               <p className="text-[8px] text-muted-foreground uppercase font-bold tracking-widest mt-1">Siga a ordem dos campos no formulário da Garena.</p>
@@ -406,15 +406,6 @@ export default function Home() {
                   </div>
                 </div>
               </div>
-
-              <Button 
-                asChild
-                className="w-full h-14 bg-primary hover:bg-primary/90 text-white font-black uppercase tracking-widest rounded-xl shadow-xl shadow-primary/20 transition-all active:scale-95 text-[10px] flex items-center justify-center gap-3"
-              >
-                <a href="https://ffsuporte.garena.com/support/tickets/new" target="_blank" rel="noopener noreferrer">
-                  ABRIR SITE OFICIAL GARENA <ExternalLink className="w-4 h-4" />
-                </a>
-              </Button>
 
               <button 
                 onClick={() => window.open('https://t.me/unbanstrategy', '_blank')}
