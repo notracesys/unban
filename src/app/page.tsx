@@ -1,24 +1,23 @@
-
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { 
-  ShieldAlert, 
   Terminal, 
   ArrowRight, 
   Copy, 
   ExternalLink, 
   CheckCircle2,
   ChevronLeft,
-  Info,
   Lock,
-  Activity,
   AlertTriangle,
   Swords,
   Bug,
   Banknote,
-  HelpCircle
+  HelpCircle,
+  ShieldAlert,
+  Info,
+  History
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -50,13 +49,13 @@ export default function Home() {
     text = text.replace(/\[data\]/g, formData.date || '___/___/___');
     text = text.replace(/\[nickname\]/g, formData.nickname || '___________');
     text = text.replace(/\[ID\]/g, formData.id || '___________');
-    text = text.replace(/\[fatos\]/g, formData.facts || '(Descreva aqui o que aconteceu)');
+    text = text.replace(/\[fatos\]/g, formData.facts || '(Fatos não preenchidos)');
     return text;
   };
 
   const copyToClipboard = (text: string, label: string) => {
     navigator.clipboard.writeText(text);
-    toast({ title: 'Copiado!', description: `${label} pronto para colar.` });
+    toast({ title: 'Copiado!', description: `${label} pronto para colar no suporte.` });
   };
 
   const getIconForCategory = (iconName: string) => {
@@ -71,65 +70,67 @@ export default function Home() {
   };
 
   return (
-    <main className="min-h-screen bg-background text-foreground flex flex-col items-center cyber-grid pb-24">
+    <main className="min-h-screen bg-background text-foreground flex flex-col items-center cyber-grid selection:bg-primary/30">
       <div className="scanline" />
       
-      {/* Header Fixo Mobile */}
-      <header className="w-full p-6 flex items-center justify-between sticky top-0 z-50 bg-background/80 backdrop-blur-xl border-b border-white/5">
-        <div className="flex items-center gap-3">
+      {/* Header Tático */}
+      <header className="w-full h-16 flex items-center justify-between px-6 sticky top-0 z-50 bg-background/60 backdrop-blur-xl border-b border-white/5">
+        <div className="flex items-center gap-4">
           {step !== 'category' && (
-            <button onClick={() => setStep(step === 'strategy' ? 'category' : step === 'form' ? 'strategy' : 'form')} className="p-2 text-primary">
-              <ChevronLeft className="w-6 h-6" />
+            <button 
+              onClick={() => setStep(step === 'strategy' ? 'category' : step === 'form' ? 'strategy' : 'form')} 
+              className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-primary active:scale-90 transition-transform"
+            >
+              <ChevronLeft className="w-5 h-5" />
             </button>
           )}
-          <div className="w-8 h-8 relative">
-            <Image src="/logo.png" alt="Logo" fill className="object-contain" />
+          <div className="flex items-center gap-2">
+            <div className="w-6 h-6 relative">
+              <Image src="/logo.png" alt="Ravena" fill className="object-contain" />
+            </div>
+            <span className="text-[10px] font-black uppercase tracking-[0.2em] text-white italic">RAVENA <span className="text-primary">E.S.</span></span>
           </div>
-          <span className="text-[10px] font-black uppercase tracking-[0.2em] text-primary italic">RAVENA E.S.</span>
         </div>
-        <div className="flex items-center gap-2">
-          <div className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-          <span className="text-[8px] font-bold text-muted-foreground uppercase">Sistema Ativo</span>
+        <div className="px-3 py-1 rounded-full bg-primary/10 border border-primary/20 flex items-center gap-2">
+          <div className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
+          <span className="text-[8px] font-bold text-primary uppercase">Audit Mode</span>
         </div>
       </header>
 
-      {/* Progresso */}
-      <div className="w-full max-w-md px-6 pt-8 space-y-4">
-        <div className="flex justify-between items-center mb-2">
-          <span className="text-[9px] font-black uppercase text-primary tracking-widest italic">Protocolo de Preparação</span>
-          <span className="text-[9px] font-bold text-muted-foreground">Passo {step === 'category' ? '1' : step === 'strategy' ? '2' : step === 'form' ? '3' : 'Final'} de 4</span>
-        </div>
-        <div className="h-1 w-full bg-white/5 rounded-full overflow-hidden">
-          <div 
-            className="h-full bg-primary transition-all duration-500 shadow-[0_0_10px_#EC4899]" 
-            style={{ width: `${step === 'category' ? 25 : step === 'strategy' ? 50 : step === 'form' ? 75 : 100}%` }}
-          />
-        </div>
-      </div>
-
-      <div className="w-full max-w-md px-6 pt-10">
+      {/* Container Principal Enxuto */}
+      <div className="w-full max-w-md flex-1 flex flex-col pt-4">
         
         {/* Step 1: Categoria */}
         {step === 'category' && (
-          <div className="space-y-6 animate-in slide-in-from-bottom-4 duration-500">
-            <div className="space-y-2">
-              <h1 className="text-2xl font-black text-white uppercase italic leading-tight">Qual o motivo do<br/><span className="text-primary">Banimento?</span></h1>
-              <p className="text-[10px] text-muted-foreground uppercase font-bold tracking-wider">Selecione para carregar os protocolos compatíveis.</p>
+          <div className="space-y-4 px-6 animate-in fade-in slide-in-from-bottom-2 duration-500">
+            {/* Aviso Amarelo (Crítico) */}
+            <div className="warning-banner rounded-lg">
+              <AlertTriangle className="w-4 h-4 shrink-0" />
+              <span>Atenção: O motivo incorreto invalida a auditoria.</span>
             </div>
-            <div className="grid gap-3">
+
+            <div className="py-2">
+              <h1 className="text-xl font-black text-white uppercase italic leading-none">Motivo da<br/><span className="text-primary text-3xl">Punição</span></h1>
+              <p className="text-[9px] text-muted-foreground uppercase font-bold tracking-widest mt-1">Selecione para carregar os protocolos táticos.</p>
+            </div>
+
+            <div className="grid gap-2 pb-10">
               {Object.entries(BAN_CATEGORIES).map(([key, data]) => (
                 <button 
                   key={key}
                   onClick={() => { setSelectedCategory(key as BanCategory); setStep('strategy'); }}
-                  className="w-full p-5 rounded-2xl glass-card border-white/5 flex items-center justify-between group active:scale-95 transition-all"
+                  className="w-full p-4 rounded-xl tactical-card flex items-center justify-between group active:scale-[0.98]"
                 >
                   <div className="flex items-center gap-4">
-                    <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary">
+                    <div className="w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center text-primary group-hover:bg-primary/20 transition-colors">
                       {getIconForCategory(data.icon)}
                     </div>
-                    <span className="text-xs font-black uppercase italic tracking-tight text-white/90">{data.title}</span>
+                    <div className="text-left">
+                      <span className="text-[11px] font-black uppercase italic text-white/90 block leading-tight">{data.title}</span>
+                      <span className="text-[8px] text-muted-foreground font-bold uppercase tracking-tighter">Protocolo v4.2</span>
+                    </div>
                   </div>
-                  <ArrowRight className="w-4 h-4 text-primary opacity-0 group-hover:opacity-100 transition-opacity" />
+                  <ArrowRight className="w-4 h-4 text-primary opacity-30 group-hover:opacity-100 transition-opacity" />
                 </button>
               ))}
             </div>
@@ -138,20 +139,27 @@ export default function Home() {
 
         {/* Step 2: Estratégia */}
         {step === 'strategy' && selectedCategory && (
-          <div className="space-y-6 animate-in slide-in-from-right-4 duration-500">
-            <div className="space-y-2">
-              <h2 className="text-xl font-black text-white uppercase italic">Escolha sua <span className="text-primary">Estratégia</span></h2>
-              <p className="text-[10px] text-muted-foreground uppercase font-bold tracking-wider">Protocolos agressivos da Equipe Ravena.</p>
+          <div className="space-y-4 px-6 animate-in fade-in slide-in-from-right-2 duration-500">
+            {/* Aviso Azul (Instrução) */}
+            <div className="bg-blue-600 text-white warning-banner rounded-lg">
+              <Info className="w-4 h-4 shrink-0" />
+              <span>Dica: Use "Análise Humana" se já tentou e deu errado.</span>
             </div>
-            <div className="grid gap-3 max-h-[60vh] overflow-y-auto pr-2 custom-scrollbar">
+
+            <div className="py-2">
+              <h2 className="text-xl font-black text-white uppercase italic leading-none">Escolha a<br/><span className="text-primary text-3xl">Estratégia</span></h2>
+              <p className="text-[9px] text-muted-foreground uppercase font-bold tracking-widest mt-1">8 Abordagens agressivas para o seu caso.</p>
+            </div>
+
+            <div className="grid gap-2 max-h-[65vh] overflow-y-auto pr-1 custom-scrollbar pb-20">
               {PROMPTS[selectedCategory].map((p) => (
                 <button 
                   key={p.id}
                   onClick={() => { setSelectedPrompt(p); setStep('form'); }}
-                  className="w-full p-5 rounded-2xl glass-card border-white/10 text-left space-y-2 active:scale-95 transition-all"
+                  className="w-full p-4 rounded-xl tactical-card text-left space-y-1 active:scale-[0.98]"
                 >
-                  <h3 className="text-xs font-black text-primary uppercase italic">{p.title}</h3>
-                  <p className="text-[10px] text-muted-foreground leading-relaxed font-medium">{p.description}</p>
+                  <h3 className="text-[10px] font-black text-primary uppercase italic">{p.title}</h3>
+                  <p className="text-[9px] text-muted-foreground leading-relaxed font-medium uppercase">{p.description}</p>
                 </button>
               ))}
             </div>
@@ -160,59 +168,65 @@ export default function Home() {
 
         {/* Step 3: Formulário */}
         {step === 'form' && (
-          <div className="space-y-8 animate-in slide-in-from-right-4 duration-500">
-            <div className="space-y-2">
-              <h2 className="text-xl font-black text-white uppercase italic">Personalize seu <span className="text-primary">Ticket</span></h2>
-              <p className="text-[10px] text-muted-foreground uppercase font-bold tracking-wider">Dados reais garantem a revisão humana.</p>
+          <div className="space-y-4 px-6 animate-in fade-in slide-in-from-right-2 duration-500 pb-20">
+             {/* Aviso Vermelho (Perigo) */}
+             <div className="danger-banner rounded-lg">
+              <ShieldAlert className="w-4 h-4 shrink-0" />
+              <span>Aviso: Dados fakes resultam em descarte imediato.</span>
+            </div>
+
+            <div className="py-2">
+              <h2 className="text-xl font-black text-white uppercase italic leading-none">Dados de<br/><span className="text-primary text-3xl">Auditoria</span></h2>
+              <p className="text-[9px] text-muted-foreground uppercase font-bold tracking-widest mt-1">Preencha com 100% de veracidade.</p>
             </div>
             
-            <div className="space-y-6">
-              <div className="space-y-4">
-                <label className="text-[9px] font-black text-primary uppercase tracking-[0.2em] italic">E-mail de Contato</label>
+            <div className="space-y-4">
+              <div className="space-y-1.5">
+                <label className="text-[8px] font-black text-primary uppercase tracking-[0.2em] italic ml-1">E-mail de Contato</label>
                 <Input 
-                  placeholder="Seu melhor e-mail..."
-                  className="h-14 bg-white/[0.03] border-white/10 rounded-2xl px-6 text-xs font-mono focus:border-primary/50"
+                  placeholder="E-mail que você usa..."
+                  className="h-12 bg-white/[0.03] border-white/5 rounded-xl px-4 text-xs font-mono focus:border-primary/50"
                   value={formData.email}
                   onChange={e => setFormData({...formData, email: e.target.value})}
                 />
               </div>
 
-              <div className="grid grid-cols-2 gap-4">
-                <div className="space-y-4">
-                  <label className="text-[9px] font-black text-primary uppercase tracking-[0.2em] italic">Nick no Jogo</label>
+              <div className="grid grid-cols-2 gap-3">
+                <div className="space-y-1.5">
+                  <label className="text-[8px] font-black text-primary uppercase tracking-[0.2em] italic ml-1">Nick Exato</label>
                   <Input 
                     placeholder="Nickname..."
-                    className="h-14 bg-white/[0.03] border-white/10 rounded-2xl px-6 text-xs font-mono focus:border-primary/50"
+                    className="h-12 bg-white/[0.03] border-white/5 rounded-xl px-4 text-xs font-mono focus:border-primary/50"
                     value={formData.nickname}
                     onChange={e => setFormData({...formData, nickname: e.target.value})}
                   />
                 </div>
-                <div className="space-y-4">
-                  <label className="text-[9px] font-black text-primary uppercase tracking-[0.2em] italic">ID da Conta</label>
+                <div className="space-y-1.5">
+                  <label className="text-[8px] font-black text-primary uppercase tracking-[0.2em] italic ml-1">ID da Conta</label>
                   <Input 
-                    placeholder="ID..."
-                    className="h-14 bg-white/[0.03] border-white/10 rounded-2xl px-6 text-xs font-mono focus:border-primary/50"
+                    placeholder="Número do ID..."
+                    className="h-12 bg-white/[0.03] border-white/5 rounded-xl px-4 text-xs font-mono focus:border-primary/50"
                     value={formData.id}
                     onChange={e => setFormData({...formData, id: e.target.value})}
                   />
                 </div>
               </div>
 
-              <div className="space-y-4">
-                <label className="text-[9px] font-black text-primary uppercase tracking-[0.2em] italic">Data do Ocorrido</label>
+              <div className="space-y-1.5">
+                <label className="text-[8px] font-black text-primary uppercase tracking-[0.2em] italic ml-1">Data do Banimento</label>
                 <Input 
                   placeholder="DD/MM/AAAA"
-                  className="h-14 bg-white/[0.03] border-white/10 rounded-2xl px-6 text-xs font-mono focus:border-primary/50"
+                  className="h-12 bg-white/[0.03] border-white/5 rounded-xl px-4 text-xs font-mono focus:border-primary/50"
                   value={formData.date}
                   onChange={e => setFormData({...formData, date: e.target.value})}
                 />
               </div>
 
-              <div className="space-y-4">
-                <label className="text-[9px] font-black text-primary uppercase tracking-[0.2em] italic">Relato dos Fatos</label>
+              <div className="space-y-1.5">
+                <label className="text-[8px] font-black text-primary uppercase tracking-[0.2em] italic ml-1">Fatos do Caso</label>
                 <Textarea 
-                  placeholder="Descreva o que realmente aconteceu..."
-                  className="min-h-[120px] bg-white/[0.03] border-white/10 rounded-2xl p-6 text-xs leading-relaxed resize-none focus:border-primary/50"
+                  placeholder="Conte o que aconteceu (dispositivo, apps abertos, etc)..."
+                  className="min-h-[100px] bg-white/[0.03] border-white/5 rounded-xl p-4 text-[10px] leading-relaxed resize-none focus:border-primary/50"
                   value={formData.facts}
                   onChange={e => setFormData({...formData, facts: e.target.value})}
                 />
@@ -221,9 +235,9 @@ export default function Home() {
               <Button 
                 onClick={() => setStep('result')}
                 disabled={!formData.nickname || !formData.id || !formData.date || !formData.facts}
-                className="w-full h-16 bg-primary hover:bg-primary/90 text-white font-black uppercase tracking-widest rounded-2xl pink-glow transition-all active:scale-95 disabled:opacity-20 text-xs"
+                className="w-full h-14 bg-primary hover:bg-primary/90 text-white font-black uppercase tracking-widest rounded-xl shadow-lg shadow-primary/20 transition-all active:scale-95 disabled:opacity-20 text-[10px]"
               >
-                GERAR TICKET FINAL
+                FINALIZAR TICKET ESTRATÉGICO
               </Button>
             </div>
           </div>
@@ -231,117 +245,101 @@ export default function Home() {
 
         {/* Step 4: Simulador Garena */}
         {step === 'result' && (
-          <div className="space-y-8 animate-in zoom-in-95 duration-500 pb-20">
-            <div className="text-center space-y-2">
-              <CheckCircle2 className="w-12 h-12 text-primary mx-auto mb-4" />
-              <h2 className="text-2xl font-black text-white uppercase italic tracking-tighter">Ticket Estruturado!</h2>
-              <p className="text-[10px] text-muted-foreground uppercase font-bold tracking-widest">Agora siga o simulador abaixo.</p>
+          <div className="space-y-4 px-6 animate-in zoom-in-95 duration-500 pb-20">
+            {/* Aviso de Sucesso/Garantia */}
+            <div className="bg-green-600 text-white warning-banner rounded-lg">
+              <CheckCircle2 className="w-4 h-4 shrink-0" />
+              <span>Garantia: Reembolso total se não houver resposta em 8 dias.</span>
             </div>
 
-            {/* Simulação da Garena */}
-            <div className="bg-white rounded-3xl overflow-hidden shadow-2xl border border-gray-200 text-gray-800">
-              <div className="p-6 border-b border-gray-100">
-                <h3 className="text-lg font-bold flex items-center gap-2">Como podemos te ajudar? <span className="text-gray-400 text-xs font-normal">ⓘ</span></h3>
+            <div className="text-center py-2">
+              <h2 className="text-xl font-black text-white uppercase italic leading-none">Ticket<br/><span className="text-primary text-3xl">Estruturado</span></h2>
+              <p className="text-[8px] text-muted-foreground uppercase font-bold tracking-widest mt-1">Siga rigorosamente as instruções abaixo.</p>
+            </div>
+
+            {/* Simulação da Garena Mobile */}
+            <div className="bg-[#f4f4f4] rounded-2xl overflow-hidden shadow-2xl border border-black/10 text-gray-800">
+              <div className="p-4 bg-white border-b border-gray-200 flex items-center justify-between">
+                <h3 className="text-xs font-black uppercase tracking-tighter">Formulário Garena</h3>
+                <span className="text-[10px] text-gray-400">Página 1/1</span>
               </div>
-              <div className="p-6 space-y-6">
-                <div className="space-y-6 text-xs">
-                  <div className="space-y-2">
-                    <label className="font-bold flex items-center justify-between">Requester <span className="text-red-500">*</span></label>
-                    <div className="p-4 bg-gray-100 border border-gray-200 rounded-md font-mono text-gray-500 flex justify-between items-center">
-                      {formData.email}
-                      <button onClick={() => copyToClipboard(formData.email, 'E-mail')}><Copy className="w-4 h-4 text-blue-500" /></button>
-                    </div>
+              <div className="p-5 space-y-4">
+                <div className="space-y-1">
+                  <label className="text-[9px] font-black uppercase text-gray-400">Assunto <span className="text-red-500">*</span></label>
+                  <div className="p-3 bg-gray-100 border border-gray-200 rounded-lg flex justify-between items-center text-[10px] font-mono font-bold">
+                    {formData.subject}
+                    <button onClick={() => copyToClipboard(formData.subject, 'Assunto')} className="text-blue-600 active:scale-90"><Copy className="w-4 h-4" /></button>
                   </div>
+                </div>
 
-                  <div className="space-y-2">
-                    <label className="font-bold flex items-center justify-between">Assunto <span className="text-red-500">*</span></label>
-                    <div className="p-4 bg-gray-100 border border-gray-200 rounded-md font-mono text-gray-500 flex justify-between items-center">
-                      {formData.subject}
-                      <button onClick={() => copyToClipboard(formData.subject, 'Assunto')}><Copy className="w-4 h-4 text-blue-500" /></button>
-                    </div>
+                <div className="grid grid-cols-2 gap-3">
+                  <div className="space-y-1">
+                    <label className="text-[9px] font-black uppercase text-gray-400">Nickname <span className="text-red-500">*</span></label>
+                    <div className="p-3 bg-gray-100 border border-gray-200 rounded-lg text-[10px] font-mono">{formData.nickname}</div>
                   </div>
-
-                  <div className="grid grid-cols-2 gap-4">
-                    <div className="space-y-2">
-                      <label className="font-bold">Nick no jogo <span className="text-red-500">*</span></label>
-                      <div className="p-4 bg-gray-100 border border-gray-200 rounded-md font-mono text-gray-500">{formData.nickname}</div>
-                    </div>
-                    <div className="space-y-2">
-                      <label className="font-bold">Número de ID <span className="text-red-500">*</span></label>
-                      <div className="p-4 bg-gray-100 border border-gray-200 rounded-md font-mono text-gray-500">{formData.id}</div>
-                    </div>
+                  <div className="space-y-1">
+                    <label className="text-[9px] font-black uppercase text-gray-400">ID <span className="text-red-500">*</span></label>
+                    <div className="p-3 bg-gray-100 border border-gray-200 rounded-lg text-[10px] font-mono">{formData.id}</div>
                   </div>
+                </div>
 
-                  <div className="space-y-2">
-                    <label className="font-bold flex items-center justify-between">Descrição <span className="text-red-500">*</span></label>
-                    <div className="relative">
-                      <div className="p-4 bg-gray-50 border border-gray-300 rounded-lg min-h-[200px] text-[10px] leading-relaxed whitespace-pre-wrap">
-                        {getFinalText()}
-                      </div>
-                      <Button 
-                        onClick={() => copyToClipboard(getFinalText(), 'Descrição')}
-                        className="absolute bottom-4 right-4 bg-blue-500 hover:bg-blue-600 text-white text-[9px] h-8 px-4 font-bold rounded-full"
-                      >
-                        COPIAR TUDO
-                      </Button>
+                <div className="space-y-1">
+                  <label className="text-[9px] font-black uppercase text-gray-400">Descrição <span className="text-red-500">*</span></label>
+                  <div className="relative">
+                    <div className="p-3 bg-gray-50 border border-gray-300 rounded-lg min-h-[180px] text-[10px] leading-relaxed whitespace-pre-wrap font-sans">
+                      {getFinalText()}
                     </div>
+                    <button 
+                      onClick={() => copyToClipboard(getFinalText(), 'Descrição')}
+                      className="absolute bottom-3 right-3 bg-blue-600 hover:bg-blue-700 text-white text-[9px] h-8 px-4 font-black uppercase rounded-full shadow-lg flex items-center gap-2 active:scale-95"
+                    >
+                      COPIAR TEXTO <Copy className="w-3 h-3" />
+                    </button>
                   </div>
                 </div>
               </div>
             </div>
 
-            {/* Orientações Finais */}
-            <div className="space-y-4">
-              <div className="p-6 glass-card border-primary/20 rounded-3xl space-y-4">
+            {/* Orientações Finais Estilo Terminal */}
+            <div className="space-y-3">
+              <div className="p-5 tactical-card rounded-2xl border-primary/20 space-y-4">
                 <div className="flex items-center gap-3 text-primary">
-                  <Lock className="w-5 h-5" />
-                  <h4 className="text-[11px] font-black uppercase tracking-widest italic">Instruções da Equipe Ravena</h4>
+                  <History className="w-5 h-5" />
+                  <h4 className="text-[10px] font-black uppercase tracking-widest italic">Janela de Resposta (Critical)</h4>
                 </div>
-                <ul className="text-[10px] text-muted-foreground space-y-3 font-medium">
-                  <li className="flex gap-2">
-                    <span className="text-primary font-bold">1.</span>
-                    Clique no botão abaixo para abrir a página oficial da Garena.
-                  </li>
-                  <li className="flex gap-2">
-                    <span className="text-primary font-bold">2.</span>
-                    Use o simulador acima como guia para preencher cada campo.
-                  </li>
-                  <li className="flex gap-2">
-                    <span className="text-primary font-bold">3.</span>
-                    Após enviar, aguarde o prazo estratégico de <span className="text-white font-bold">7 a 14 dias</span> sem abrir novos tickets.
-                  </li>
-                </ul>
-                <div className="pt-4 border-t border-white/5 flex items-center gap-3">
-                   <AlertTriangle className="w-4 h-4 text-primary" />
-                   <p className="text-[9px] text-primary font-black uppercase tracking-tighter">Se em 8 dias não for desbanida, devolvemos seu dinheiro.</p>
+                <div className="space-y-3">
+                   <p className="text-[9px] text-muted-foreground font-medium uppercase leading-relaxed">
+                    O tempo médio é de <span className="text-white font-bold">7 dias</span>. Já registramos recuperações com <span className="text-white font-bold">14 dias</span>. Não envie outro ticket antes disso ou será banido permanentemente por spam.
+                  </p>
+                  <div className="p-3 bg-white/5 rounded-lg border border-white/5">
+                    <p className="text-[8px] text-primary font-black uppercase">Próximo Passo:</p>
+                    <p className="text-[9px] text-white/70 font-bold uppercase mt-1">Verifique seu e-mail ({formData.email}) diariamente.</p>
+                  </div>
                 </div>
               </div>
 
               <Button 
                 asChild
-                className="w-full h-16 bg-primary hover:bg-primary/90 text-white font-black uppercase tracking-widest rounded-2xl pink-glow transition-all active:scale-95 text-xs flex items-center justify-center gap-3 shadow-[0_20px_40px_rgba(236,72,153,0.3)]"
+                className="w-full h-14 bg-primary hover:bg-primary/90 text-white font-black uppercase tracking-widest rounded-xl shadow-xl shadow-primary/20 transition-all active:scale-95 text-[10px] flex items-center justify-center gap-3"
               >
                 <a href="https://ffsuporte.garena.com/support/tickets/new" target="_blank" rel="noopener noreferrer">
-                  ABRIR TICKET OFICIAL <ExternalLink className="w-4 h-4" />
+                  ABRIR SUPORTE OFICIAL GARENA <ExternalLink className="w-4 h-4" />
                 </a>
               </Button>
 
-              <Button 
-                variant="ghost"
-                asChild
-                className="w-full text-[9px] text-muted-foreground uppercase font-black tracking-widest"
+              <button 
+                onClick={() => window.open('https://t.me/unbanstrategy', '_blank')}
+                className="w-full py-3 text-[9px] text-muted-foreground uppercase font-black tracking-[0.3em] hover:text-white transition-colors"
               >
-                <a href="https://t.me/unbanstrategy" target="_blank" rel="noopener noreferrer">
-                  DÚVIDAS? FALAR COM O SUPORTE VIP
-                </a>
-              </Button>
+                [ FALAR COM SUPORTE RAVENA ]
+              </button>
             </div>
           </div>
         )}
       </div>
 
-      <footer className="mt-12 opacity-20 text-[8px] font-black uppercase tracking-[0.5em] text-center w-full">
-        © 2024 UNBAN STRATEGY // RAVENA ELITE SYSTEMS
+      <footer className="py-6 opacity-20 text-[7px] font-black uppercase tracking-[0.5em] text-center w-full">
+        RAVENA ELITE SYSTEMS // ALL RIGHTS RESERVED 2024
       </footer>
     </main>
   );
