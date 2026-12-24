@@ -1,22 +1,20 @@
+
 'use client';
 
-import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { 
   ShieldAlert, 
-  ChevronRight, 
   Activity,
   ArrowDown,
   Info,
-  Lock
+  Lock,
+  ChevronRight
 } from 'lucide-react';
-import { Button } from '@/components/ui/button';
 import { translations, type Language } from '@/lib/translations';
 import { SupportWidget } from '@/components/cyber/SupportWidget';
 import { RecoveryForm } from '@/components/cyber/RecoveryForm';
 
 export default function Home() {
-  // Fixando o idioma em PT-BR
   const language: Language = 'pt';
   const t = translations[language];
 
@@ -31,17 +29,11 @@ export default function Home() {
         <div className="relative z-10 px-6 space-y-8">
           <div className="flex justify-center mb-8">
             <div className="relative group">
-              {/* Anéis de Energia Superiores */}
               <div className="absolute -inset-6 border border-primary/10 rounded-full animate-[spin_15s_linear_infinite] opacity-30" />
               <div className="absolute -inset-4 border-t-2 border-r-2 border-primary/30 rounded-full animate-[spin_6s_linear_infinite]" />
-              
-              {/* Brilho de Fundo */}
               <div className="absolute inset-0 bg-primary/20 blur-3xl rounded-full animate-pulse" />
               
-              {/* Container Principal do Logo */}
               <div className="w-32 h-32 bg-black/40 border border-white/10 rounded-[3rem] flex items-center justify-center relative z-10 pink-glow backdrop-blur-2xl animate-float overflow-hidden shadow-[0_0_60px_rgba(236,72,153,0.4)]">
-                <div className="absolute inset-0 bg-gradient-to-tr from-primary/15 via-transparent to-primary/10" />
-                <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(236,72,153,0.1)_0%,transparent_70%)]" />
                 <Image 
                   src="/logo.png" 
                   alt="Logo" 
@@ -57,41 +49,48 @@ export default function Home() {
               <span className="text-primary">{t.hero.titleAccent}</span>
             </h1>
             <p className="text-sm text-muted-foreground max-w-sm mx-auto font-medium opacity-80">
-              {t.hero.description}
+              Protocolo de Preparação Técnica para Recuperação de Contas.
             </p>
           </div>
           
           <div className="pt-8 flex flex-col items-center gap-3">
             <div className="px-4 py-2 bg-primary/10 border border-primary/20 rounded-full flex items-center gap-2">
               <Lock className="w-3 h-3 text-primary" />
-              <span className="text-[10px] font-black text-primary uppercase tracking-widest">Acesso Seguro Criptografado</span>
+              <span className="text-[10px] font-black text-primary uppercase tracking-widest">Auditoria Técnica Exclusiva</span>
             </div>
             <ArrowDown className="w-6 h-6 text-primary animate-bounce mt-4" />
           </div>
         </div>
       </header>
 
-      {/* Guia de Preenchimento Rápido */}
-      <section className="w-full max-w-2xl px-6 mb-12 animate-in fade-in slide-in-from-bottom-4 duration-1000">
+      {/* Tutorial / Guia do Método */}
+      <section className="w-full max-w-2xl px-6 mb-12 space-y-8">
         <div className="glass-card rounded-3xl p-8 space-y-6 border-white/5">
           <div className="flex items-center gap-3 text-primary">
             <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
               <Info className="w-5 h-5" />
             </div>
-            <h3 className="text-base font-black uppercase tracking-wider italic">Protocolo de Preenchimento</h3>
+            <h3 className="text-base font-black uppercase tracking-wider italic">Como usar o Gerador</h3>
           </div>
           <div className="grid gap-4">
-            {[
-              "1. Insira um e-mail válido para receber a resposta.",
-              "2. Nickname EXATO da conta conforme o jogo.",
-              "3. ID Numérico da conta conforme consta no perfil.",
-              "4. Relato REAL: Diga exatamente o que aconteceu, sem omissões."
-            ].map((step, idx) => (
-              <div key={idx} className="flex gap-4 p-3 rounded-xl bg-white/[0.02] border border-white/5 items-start">
-                <span className="w-6 h-6 rounded-lg bg-primary/20 flex items-center justify-center text-primary font-black text-xs shrink-0">{idx + 1}</span>
-                <p className="text-xs text-muted-foreground font-medium leading-relaxed">{step}</p>
-              </div>
-            ))}
+            <div className="flex gap-4 p-4 rounded-2xl bg-white/[0.02] border border-white/5 items-start">
+              <span className="w-6 h-6 rounded-lg bg-primary/20 flex items-center justify-center text-primary font-black text-xs shrink-0">1</span>
+              <p className="text-[11px] text-muted-foreground font-medium leading-relaxed">
+                Preencha o formulário abaixo com os dados reais da sua conta. <span className="text-white font-bold">Não omita fatos</span>, pois a IA usará isso para personalizar seu ticket.
+              </p>
+            </div>
+            <div className="flex gap-4 p-4 rounded-2xl bg-white/[0.02] border border-white/5 items-start">
+              <span className="w-6 h-6 rounded-lg bg-primary/20 flex items-center justify-center text-primary font-black text-xs shrink-0">2</span>
+              <p className="text-[11px] text-muted-foreground font-medium leading-relaxed">
+                Após o envio, você receberá <span className="text-white font-bold">2 protocolos agressivos</span>. O primeiro para envio imediato e o segundo para caso receba resposta automática.
+              </p>
+            </div>
+            <div className="flex gap-4 p-4 rounded-2xl bg-white/[0.02] border border-white/5 items-start">
+              <span className="w-6 h-6 rounded-lg bg-primary/20 flex items-center justify-center text-primary font-black text-xs shrink-0">3</span>
+              <p className="text-[11px] text-muted-foreground font-medium leading-relaxed">
+                Copie os textos e envie no suporte oficial seguindo os prazos estratégicos de <span className="text-primary font-bold">7 a 14 dias</span>.
+              </p>
+            </div>
           </div>
         </div>
       </section>
@@ -107,14 +106,14 @@ export default function Home() {
           <div className="relative z-10 space-y-6">
             <div className="flex items-center justify-center gap-3 text-primary">
               <ShieldAlert className="w-8 h-8" />
-              <h3 className="text-xl font-black uppercase tracking-wider italic">{t.ui.securityGuidelines}</h3>
+              <h3 className="text-xl font-black uppercase tracking-wider italic">Segurança & Garantia</h3>
             </div>
             <p className="text-xs text-muted-foreground leading-relaxed font-medium max-w-md mx-auto">
-              {t.ui.safetyText}
+              Seus dados são protegidos por criptografia de ponta a ponta. A veracidade das informações é o que garante sua recuperação.
             </p>
             <div className="inline-flex items-center gap-3 px-6 py-3 bg-primary/10 border border-primary/20 rounded-2xl text-primary font-black text-xs uppercase tracking-[0.2em] pink-glow">
               <Activity className="w-4 h-4" />
-              {t.ui.waitDays}
+              Garantia de Reembolso Total em 8 dias
             </div>
           </div>
         </div>
@@ -122,7 +121,7 @@ export default function Home() {
 
       <footer className="w-full border-t border-white/5 py-16 flex flex-col items-center opacity-30">
         <span className="text-[10px] text-muted-foreground tracking-[0.5em] font-black uppercase px-6 text-center">
-          © 2024 ZEPHYRUS GLOBAL SYSTEMS // SECURED PROTOCOL
+          © 2024 UNBAN STRATEGY // GASPAR ELITE SYSTEMS
         </span>
       </footer>
       

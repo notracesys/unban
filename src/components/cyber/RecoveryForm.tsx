@@ -1,9 +1,17 @@
+
 'use client';
 
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
+import { 
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { 
   Mail, 
   User, 
@@ -19,135 +27,157 @@ import {
   Activity,
   MessageCircle,
   Clock,
-  ShieldCheck
+  ShieldCheck,
+  ClipboardCheck,
+  Copy,
+  Info
 } from 'lucide-react';
-import { translations, type Language } from '@/lib/translations';
+import { ticketAdvisorRecommendation, type TicketAdvisorRecommendationOutput } from '@/ai/flows/ticket-advisor-recommendation-flow';
+import { useToast } from '@/hooks/use-toast';
 
-interface RecoveryFormProps {
-  lang: Language;
-}
-
-export function RecoveryForm({ lang }: RecoveryFormProps) {
-  const t = translations[lang].form;
+export function RecoveryForm({ lang }: { lang: string }) {
+  const { toast } = useToast();
   const [loading, setLoading] = useState(false);
-  const [success, setSuccess] = useState(false);
+  const [result, setResult] = useState<TicketAdvisorRecommendationOutput | null>(null);
+  
   const [formData, setFormData] = useState({
+    banType: '',
     email: '',
+    subject: '',
     nickname: '',
     id: '',
+    suspensionTime: '',
+    occurrenceDate: '',
     reason: ''
   });
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!formData.banType) {
+      toast({ title: 'Erro', description: 'Selecione o tipo de banimento.', variant: 'destructive' });
+      return;
+    }
+    
     setLoading(true);
-    // Simulação de processamento para efeito visual de auditoria
-    await new Promise(resolve => setTimeout(resolve, 3000));
-    setLoading(false);
-    setSuccess(true);
+    try {
+      const recommendation = await ticketAdvisorRecommendation({
+        banType: formData.banType as any,
+        email: formData.email,
+        subject: formData.subject,
+        nickname: formData.nickname,
+        accountID: formData.id,
+        suspensionTime: formData.suspensionTime,
+        occurrenceDate: formData.occurrenceDate,
+        description: formData.reason
+      });
+      setResult(recommendation);
+    } catch (error) {
+      toast({ title: 'Erro de Auditoria', description: 'Não foi possível gerar os protocolos.', variant: 'destructive' });
+    } finally {
+      setLoading(false);
+    }
   };
 
-  if (success) {
+  const copyToClipboard = (text: string) => {
+    navigator.clipboard.writeText(text);
+    toast({ title: 'Copiado!', description: 'Protocolo pronto para ser colado no suporte.' });
+  };
+
+  if (result) {
     return (
-      <div className="w-full space-y-6 animate-in zoom-in-95 duration-500">
-        <div className="glass-card rounded-[2.5rem] p-8 sm:p-12 border-primary/30 shadow-[0_0_80px_rgba(236,72,153,0.15)] text-center relative overflow-hidden">
+      <div className="w-full space-y-8 animate-in zoom-in-95 duration-500 pb-24">
+        <div className="glass-card rounded-[2.5rem] p-8 sm:p-12 border-primary/30 shadow-[0_0_80px_rgba(236,72,153,0.15)] relative overflow-hidden">
           <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-primary to-transparent animate-pulse" />
           
-          <div className="flex justify-center mb-8">
-            <div className="relative">
-              <div className="absolute -inset-4 bg-primary/20 blur-2xl rounded-full animate-pulse" />
-              <div className="w-20 h-20 rounded-[2rem] bg-primary/10 border-2 border-primary/50 flex items-center justify-center text-primary pink-glow relative z-10">
-                <CheckCircle2 className="w-10 h-10" />
+          <div className="text-center mb-10">
+            <div className="flex justify-center mb-6">
+              <div className="w-20 h-20 rounded-[2rem] bg-primary/10 border-2 border-primary/50 flex items-center justify-center text-primary pink-glow">
+                <ClipboardCheck className="w-10 h-10" />
               </div>
             </div>
+            <h2 className="text-3xl font-black text-white uppercase italic tracking-tighter mb-2 text-glow">
+              PROTOCOLOS GERADOS
+            </h2>
+            <p className="text-[10px] text-muted-foreground uppercase tracking-[0.2em] font-bold">Auditoria Concluída com Sucesso</p>
           </div>
 
-          <h2 className="text-3xl font-black text-white uppercase italic tracking-tighter mb-4 text-glow">
-            RELATÓRIO PROCESSADO
-          </h2>
-          
-          <div className="space-y-6 text-left mb-10">
-            <div className="p-6 bg-white/[0.02] border border-white/10 rounded-3xl space-y-4">
-              <h3 className="text-[10px] font-black text-primary uppercase tracking-[0.3em] flex items-center gap-2">
-                <Terminal className="w-3 h-3" /> RESUMO TÉCNICO ENVIADO
-              </h3>
+          <div className="space-y-8">
+            {/* Ticket Principal */}
+            <div className="space-y-4">
+              <div className="flex items-center justify-between">
+                <h3 className="text-xs font-black text-primary uppercase italic flex items-center gap-2">
+                  <Terminal className="w-4 h-4" /> 01. TICKET PRINCIPAL (AGRESSIVO)
+                </h3>
+                <Button 
+                  size="sm" 
+                  variant="ghost" 
+                  onClick={() => copyToClipboard(result.mainTicket)}
+                  className="h-8 text-[9px] text-primary hover:bg-primary/10 uppercase font-black"
+                >
+                  <Copy className="w-3 h-3 mr-2" /> Copiar Texto
+                </Button>
+              </div>
+              <div className="p-6 bg-black/40 border border-white/5 rounded-3xl font-mono text-[10px] text-white/80 leading-relaxed max-h-[200px] overflow-y-auto custom-scrollbar whitespace-pre-wrap">
+                {result.mainTicket}
+              </div>
+            </div>
+
+            {/* Ticket Alternativo */}
+            <div className="space-y-4">
+              <div className="flex items-center justify-between">
+                <h3 className="text-xs font-black text-white/60 uppercase italic flex items-center gap-2">
+                  <Activity className="w-4 h-4" /> 02. SEGUNDA TENTATIVA (TOM ELEVADO)
+                </h3>
+                <Button 
+                  size="sm" 
+                  variant="ghost" 
+                  onClick={() => copyToClipboard(result.alternativeTicket)}
+                  className="h-8 text-[9px] text-white/40 hover:bg-white/5 uppercase font-black"
+                >
+                  <Copy className="w-3 h-3 mr-2" /> Copiar Texto
+                </Button>
+              </div>
+              <div className="p-6 bg-black/40 border border-white/5 rounded-3xl font-mono text-[10px] text-white/40 leading-relaxed max-h-[200px] overflow-y-auto custom-scrollbar whitespace-pre-wrap italic">
+                {result.alternativeTicket}
+              </div>
+            </div>
+
+            {/* Orientações Finais */}
+            <div className="p-6 bg-primary/5 border border-primary/20 rounded-3xl space-y-4">
+              <div className="flex items-center gap-2 text-primary">
+                <Info className="w-4 h-4" />
+                <h4 className="text-[10px] font-black uppercase tracking-widest">Guia de Envio Estratégico</h4>
+              </div>
               <div className="grid gap-3">
-                <div className="flex justify-between items-center border-b border-white/5 pb-2">
-                  <span className="text-[9px] text-muted-foreground uppercase font-bold">E-mail de Retorno</span>
-                  <span className="text-[10px] text-white font-mono">{formData.email}</span>
-                </div>
-                <div className="flex justify-between items-center border-b border-white/5 pb-2">
-                  <span className="text-[9px] text-muted-foreground uppercase font-bold">Alvo (Nickname)</span>
-                  <span className="text-[10px] text-white font-mono">{formData.nickname}</span>
-                </div>
-                <div className="flex justify-between items-center border-b border-white/5 pb-2">
-                  <span className="text-[9px] text-muted-foreground uppercase font-bold">Identificador ID</span>
-                  <span className="text-[10px] text-white font-mono">{formData.id}</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="space-y-4 px-2">
-              <div className="flex gap-4">
-                <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
-                  <Sparkles className="w-4 h-4 text-primary" />
-                </div>
                 <p className="text-[11px] text-muted-foreground leading-relaxed">
-                  A <span className="text-white font-bold">Equipe do Gaspar</span> irá gerar agora um modelo de ticket <span className="text-primary font-bold">100% estruturado e estratégico</span> para ser enviado ao suporte oficial.
+                  1. Copie o <span className="text-white font-bold">Ticket Principal</span> e envie agora no suporte oficial.<br/>
+                  2. Aguarde a resposta. Se for automática, use o <span className="text-white font-bold">Ticket Alternativo</span> após 7 dias.<br/>
+                  3. O tempo médio de recuperação é de <span className="text-primary font-bold">7 a 14 dias</span>.
                 </p>
-              </div>
-
-              <div className="flex gap-4">
-                <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
-                  <Mail className="w-4 h-4 text-primary" />
-                </div>
-                <p className="text-[11px] text-muted-foreground leading-relaxed">
-                  Assim que o suporte responder, você receberá a notificação diretamente no e-mail informado.
-                </p>
-              </div>
-
-              <div className="flex gap-4">
-                <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
-                  <Clock className="w-4 h-4 text-primary" />
-                </div>
-                <div className="space-y-1">
-                  <p className="text-[11px] text-muted-foreground leading-relaxed">
-                    O tempo mínimo de resposta é de <span className="text-white font-bold">7 dias</span>.
-                  </p>
-                  <p className="text-[9px] text-primary/60 italic">
-                    Nota: Tivemos casos de sucesso em 14 dias. A paciência é parte da estratégia.
-                  </p>
-                </div>
-              </div>
-
-              <div className="p-4 bg-primary/5 border border-primary/20 rounded-2xl flex items-start gap-3">
-                <ShieldCheck className="w-5 h-5 text-primary shrink-0" />
-                <div>
-                  <h4 className="text-[10px] font-black text-primary uppercase tracking-widest mb-1">Compromisso & Garantia</h4>
-                  <p className="text-[10px] text-primary/80 leading-tight">
-                    Se em 7 a 8 dias sua conta não for desbanida, garantimos o <span className="underline font-bold">reembolso total</span> do seu investimento.
+                <div className="pt-2 border-t border-white/5">
+                  <p className="text-[10px] text-primary font-bold uppercase leading-tight">
+                    GARANTIA: Se em 8 dias a conta não for liberada, garantimos o reembolso total.
                   </p>
                 </div>
               </div>
             </div>
           </div>
 
-          <div className="grid gap-4">
+          <div className="mt-10 grid gap-4">
             <Button 
               asChild
-              className="h-16 w-full bg-primary hover:bg-primary/90 text-white font-black uppercase tracking-[0.2em] rounded-2xl shadow-xl shadow-primary/20 active:scale-95 transition-all text-xs flex items-center justify-center gap-3"
+              className="h-16 w-full bg-primary hover:bg-primary/90 text-white font-black uppercase tracking-[0.2em] rounded-2xl pink-glow active:scale-95 transition-all text-xs flex items-center justify-center gap-3"
             >
               <a href="https://t.me/unbanstrategy" target="_blank" rel="noopener noreferrer">
-                <MessageCircle className="w-5 h-5" /> Falar com Suporte VIP
+                <MessageCircle className="w-5 h-5" /> Dúvidas? Suporte VIP
               </a>
             </Button>
-            
             <Button 
               variant="ghost"
-              onClick={() => window.location.reload()}
-              className="h-12 text-[9px] text-muted-foreground hover:text-white uppercase font-black tracking-widest opacity-50 hover:opacity-100"
+              onClick={() => setResult(null)}
+              className="h-12 text-[9px] text-muted-foreground hover:text-white uppercase font-black tracking-widest opacity-50"
             >
-              Realizar novo envio técnico
+              Reiniciar Auditoria
             </Button>
           </div>
         </div>
@@ -157,142 +187,194 @@ export function RecoveryForm({ lang }: RecoveryFormProps) {
 
   return (
     <div className="relative glass-card rounded-[2.5rem] overflow-hidden border-white/10 p-6 sm:p-12 shadow-[0_30px_100px_rgba(0,0,0,0.6)]">
-      <div className="absolute top-0 right-0 p-6 opacity-10">
-        <Terminal className="w-12 h-12 text-primary" />
-      </div>
-
-      <div className="mb-12 space-y-2">
+      <div className="mb-12 space-y-4">
         <div className="flex items-center gap-2 mb-1">
           <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
           <span className="text-[9px] font-black text-primary uppercase tracking-[0.4em] block text-glow">
-            AUDIT TERMINAL V.2.0
+            PROTOCOLO PRE-TICKET V.4.0
           </span>
         </div>
-        <h2 className="text-xl font-black text-white uppercase italic tracking-tight">Inserção de Dados Técnicos</h2>
+        <h2 className="text-2xl font-black text-white uppercase italic tracking-tight leading-tight">Prepare seu Ticket Estratégico</h2>
+        <p className="text-[10px] text-muted-foreground font-medium uppercase leading-relaxed max-w-xs">
+          Preencha os dados abaixo exatamente como constam na plataforma para gerar sua contestação personalizada.
+        </p>
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-10">
         
-        {/* Campo 1: Email */}
+        {/* Categoria do Banimento */}
         <div className="space-y-4 group">
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center text-primary group-focus-within:bg-primary group-focus-within:text-white transition-all">
+            <div className="w-8 h-8 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center text-primary group-focus-within:bg-primary transition-all">
+              <ShieldCheck className="w-4 h-4" />
+            </div>
+            <div className="flex flex-col">
+              <h3 className="text-xs font-black text-white uppercase italic tracking-tight">Tipo de Restrição</h3>
+              <p className="text-[9px] text-muted-foreground font-medium opacity-60 uppercase tracking-tighter">Como a plataforma identificou você?</p>
+            </div>
+          </div>
+          <Select onValueChange={(v) => setFormData({...formData, banType: v})}>
+            <SelectTrigger className="h-14 bg-white/[0.03] border-white/10 focus:border-primary/50 text-white rounded-xl px-6 text-xs transition-all font-bold">
+              <SelectValue placeholder="Selecione o motivo do banimento..." />
+            </SelectTrigger>
+            <SelectContent className="bg-background/95 border-white/10 backdrop-blur-xl">
+              <SelectItem value="SOFTWARE / HACK">Software / Hack</SelectItem>
+              <SelectItem value="TRAPAÇA / VANTAGEM INDEVIDA">Trapaça / Vantagem Indevida</SelectItem>
+              <SelectItem value="BUG / EXPLORAÇÃO DE FALHA">Bug / Exploração de Falha</SelectItem>
+              <SelectItem value="REEMBOLSO / ESTORNO">Reembolso / Estorno</SelectItem>
+              <SelectItem value="OUTRO / MOTIVO NÃO INFORMADO">Outro / Motivo não informado</SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
+
+        {/* Requester */}
+        <div className="space-y-4 group">
+          <div className="flex items-center gap-3">
+            <div className="w-8 h-8 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center text-primary">
               <Mail className="w-4 h-4" />
             </div>
             <div className="flex flex-col">
-              <h3 className="text-xs font-black text-white uppercase italic tracking-tight">{t.step1}</h3>
-              <p className="text-[9px] text-muted-foreground font-medium opacity-60 uppercase tracking-tighter">{t.step1Desc}</p>
+              <h3 className="text-xs font-black text-white uppercase italic tracking-tight">Requester</h3>
+              <p className="text-[9px] text-muted-foreground font-medium opacity-60 uppercase tracking-tighter">E-mail válido para resposta.</p>
             </div>
           </div>
-          <div className="relative">
+          <Input 
+            required
+            type="email"
+            placeholder="Digite seu e-mail..."
+            className="h-14 bg-white/[0.03] border-white/10 focus:border-primary/50 text-white rounded-xl px-6 text-xs transition-all font-mono"
+            value={formData.email}
+            onChange={e => setFormData({...formData, email: e.target.value})}
+          />
+        </div>
+
+        {/* Assunto */}
+        <div className="space-y-4 group">
+          <div className="flex items-center gap-3">
+            <div className="w-8 h-8 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center text-primary">
+              <Terminal className="w-4 h-4" />
+            </div>
+            <div className="flex flex-col">
+              <h3 className="text-xs font-black text-white uppercase italic tracking-tight">Assunto</h3>
+              <p className="text-[9px] text-muted-foreground font-medium opacity-60 uppercase tracking-tighter">Título do seu chamado técnico.</p>
+            </div>
+          </div>
+          <Input 
+            required
+            placeholder="Ex: Verificação de acesso à conta..."
+            className="h-14 bg-white/[0.03] border-white/10 focus:border-primary/50 text-white rounded-xl px-6 text-xs transition-all font-bold"
+            value={formData.subject}
+            onChange={e => setFormData({...formData, subject: e.target.value})}
+          />
+        </div>
+
+        {/* Nick e ID em Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
+          <div className="space-y-4 group">
+            <div className="flex items-center gap-3">
+              <div className="w-8 h-8 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center text-primary">
+                <User className="w-4 h-4" />
+              </div>
+              <h3 className="text-xs font-black text-white uppercase italic tracking-tight">Nick no Jogo</h3>
+            </div>
             <Input 
               required
-              type="email"
-              placeholder="E-mail para resposta..."
-              className="h-14 bg-white/[0.03] border-white/10 focus:border-primary/50 text-white rounded-xl px-6 text-xs transition-all shadow-inner font-medium placeholder:text-muted-foreground/30 ring-0 focus:ring-1 focus:ring-primary/20"
-              value={formData.email}
-              onChange={e => setFormData({...formData, email: e.target.value})}
+              placeholder="Nickname EXATO..."
+              className="h-14 bg-white/[0.03] border-white/10 focus:border-primary/50 text-white rounded-xl px-6 text-xs transition-all font-mono"
+              value={formData.nickname}
+              onChange={e => setFormData({...formData, nickname: e.target.value})}
+            />
+          </div>
+          <div className="space-y-4 group">
+            <div className="flex items-center gap-3">
+              <div className="w-8 h-8 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center text-primary">
+                <Hash className="w-4 h-4" />
+              </div>
+              <h3 className="text-xs font-black text-white uppercase italic tracking-tight">Número de ID</h3>
+            </div>
+            <Input 
+              required
+              placeholder="ID da conta..."
+              className="h-14 bg-white/[0.03] border-white/10 focus:border-primary/50 text-white rounded-xl px-6 text-xs transition-all font-mono"
+              value={formData.id}
+              onChange={e => setFormData({...formData, id: e.target.value})}
             />
           </div>
         </div>
 
-        {/* Campo 2: Nickname */}
-        <div className="space-y-4 group">
-          <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center text-primary group-focus-within:bg-primary group-focus-within:text-white transition-all">
-              <User className="w-4 h-4" />
+        {/* Tempo e Data */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
+          <div className="space-y-4 group">
+            <div className="flex items-center gap-3">
+              <div className="w-8 h-8 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center text-primary">
+                <Clock className="w-4 h-4" />
+              </div>
+              <h3 className="text-xs font-black text-white uppercase italic tracking-tight">Tempo de Suspensão</h3>
             </div>
-            <div className="flex flex-col">
-              <h3 className="text-xs font-black text-white uppercase italic tracking-tight">{t.step2}</h3>
-              <p className="text-[9px] text-muted-foreground font-medium opacity-60 uppercase tracking-tighter">{t.step2Desc}</p>
-            </div>
+            <Input 
+              required
+              placeholder="Ex: Permanente / 7 dias..."
+              className="h-14 bg-white/[0.03] border-white/10 focus:border-primary/50 text-white rounded-xl px-6 text-xs transition-all font-bold"
+              value={formData.suspensionTime}
+              onChange={e => setFormData({...formData, suspensionTime: e.target.value})}
+            />
           </div>
-          <Input 
-            required
-            placeholder="Nickname EXATO da conta..."
-            className="h-14 bg-white/[0.03] border-white/10 focus:border-primary/50 text-white rounded-xl px-6 text-xs transition-all font-mono shadow-inner placeholder:text-muted-foreground/30 ring-0 focus:ring-1 focus:ring-primary/20"
-            value={formData.nickname}
-            onChange={e => setFormData({...formData, nickname: e.target.value})}
-          />
-          <div className="flex items-start gap-3 p-3 bg-primary/5 border border-primary/10 rounded-xl">
-            <AlertCircle className="w-3.5 h-3.5 text-primary shrink-0 mt-0.5" />
-            <p className="text-[9px] text-primary uppercase font-black tracking-widest leading-tight">
-              Aviso: Símbolos e espaços devem ser idênticos ao jogo.
-            </p>
+          <div className="space-y-4 group">
+            <div className="flex items-center gap-3">
+              <div className="w-8 h-8 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center text-primary">
+                <Activity className="w-4 h-4" />
+              </div>
+              <h3 className="text-xs font-black text-white uppercase italic tracking-tight">Data do Ocorrido</h3>
+            </div>
+            <Input 
+              required
+              type="text"
+              placeholder="DD/MM/AAAA"
+              className="h-14 bg-white/[0.03] border-white/10 focus:border-primary/50 text-white rounded-xl px-6 text-xs transition-all font-mono"
+              value={formData.occurrenceDate}
+              onChange={e => setFormData({...formData, occurrenceDate: e.target.value})}
+            />
           </div>
         </div>
 
-        {/* Campo 3: ID */}
+        {/* Descrição */}
         <div className="space-y-4 group">
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center text-primary group-focus-within:bg-primary group-focus-within:text-white transition-all">
-              <Hash className="w-4 h-4" />
-            </div>
-            <div className="flex flex-col">
-              <h3 className="text-xs font-black text-white uppercase italic tracking-tight">{t.step3}</h3>
-              <p className="text-[9px] text-muted-foreground font-medium opacity-60 uppercase tracking-tighter">{t.step3Desc}</p>
-            </div>
-          </div>
-          <Input 
-            required
-            placeholder="ID Numérico da Conta..."
-            className="h-14 bg-white/[0.03] border-white/10 focus:border-primary/50 text-white rounded-xl px-6 text-xs transition-all font-mono shadow-inner placeholder:text-muted-foreground/30 ring-0 focus:ring-1 focus:ring-primary/20"
-            value={formData.id}
-            onChange={e => setFormData({...formData, id: e.target.value})}
-          />
-        </div>
-
-        {/* Campo 4: Relato Real */}
-        <div className="space-y-4 group">
-          <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center text-primary group-focus-within:bg-primary group-focus-within:text-white transition-all">
+            <div className="w-8 h-8 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center text-primary">
               <FileText className="w-4 h-4" />
             </div>
             <div className="flex flex-col">
-              <h3 className="text-xs font-black text-white uppercase italic tracking-tight">{t.step4}</h3>
-              <p className="text-[9px] text-muted-foreground font-medium opacity-60 uppercase tracking-tighter">{t.step4Desc}</p>
+              <h3 className="text-xs font-black text-white uppercase italic tracking-tight">Descrição / Fatos Reais</h3>
+              <p className="text-[9px] text-muted-foreground font-medium opacity-60 uppercase tracking-tighter">O que realmente aconteceu? Não omita detalhes.</p>
             </div>
           </div>
-          <div className="relative">
-            <Textarea 
-              required
-              placeholder="Descreva o ocorrido sem omitir detalhes..."
-              className="min-h-[160px] bg-white/[0.03] border-white/10 focus:border-primary/50 text-white rounded-xl p-6 text-xs leading-relaxed transition-all shadow-inner placeholder:text-muted-foreground/30 resize-none ring-0 focus:ring-1 focus:ring-primary/20"
-              value={formData.reason}
-              onChange={e => setFormData({...formData, reason: e.target.value})}
-            />
-            <div className="absolute bottom-4 right-4 opacity-30">
-              <Lock className="w-4 h-4 text-primary" />
-            </div>
-          </div>
-          <div className="flex items-center gap-3 p-4 bg-primary/5 border border-primary/20 rounded-xl">
-            <Sparkles className="w-5 h-5 text-primary shrink-0" />
-            <p className="text-[9px] text-primary uppercase font-black tracking-widest leading-tight">
-              Audit System: O relato será processado manualmente.
-            </p>
-          </div>
+          <Textarea 
+            required
+            placeholder="Descreva o dispositivo usado, apps abertos, horário da última partida..."
+            className="min-h-[160px] bg-white/[0.03] border-white/10 focus:border-primary/50 text-white rounded-xl p-6 text-xs leading-relaxed transition-all resize-none font-medium"
+            value={formData.reason}
+            onChange={e => setFormData({...formData, reason: e.target.value})}
+          />
         </div>
 
         {/* Botão de Envio */}
         <div className="pt-8 border-t border-white/5">
           <Button 
             type="submit"
-            disabled={loading || !formData.email || !formData.nickname || !formData.id || !formData.reason}
-            className="w-full h-16 bg-primary hover:bg-primary/90 text-white font-black uppercase tracking-[0.2em] rounded-xl shadow-[0_15px_30px_rgba(236,72,153,0.3)] transition-all active:scale-[0.98] disabled:opacity-30 flex items-center justify-center gap-3 text-xs"
+            disabled={loading || !formData.email || !formData.nickname || !formData.id || !formData.reason || !formData.banType}
+            className="w-full h-16 bg-primary hover:bg-primary/90 text-white font-black uppercase tracking-[0.2em] rounded-2xl pink-glow transition-all active:scale-[0.98] disabled:opacity-30 flex items-center justify-center gap-3 text-xs"
           >
             {loading ? (
-              <> <Loader2 className="w-5 h-5 animate-spin" /> {t.submitting} </>
+              <> <Loader2 className="w-5 h-5 animate-spin" /> GERANDO PROTOCOLOS... </>
             ) : (
-              <> <Send className="w-4 h-4" /> {t.submitButton} </>
+              <> <Sparkles className="w-4 h-4" /> PREPARAR MEUS TICKETS AGORA </>
             )}
           </Button>
-          <div className="mt-4 flex flex-col items-center gap-1">
-             <div className="flex items-center gap-2 opacity-30">
-              <Activity className="w-3 h-3 text-primary" />
-              <span className="text-[8px] text-muted-foreground font-bold uppercase tracking-widest">
-                Data Transmission Secured // 256-bit AES
-              </span>
-            </div>
+          <div className="mt-4 flex justify-center items-center gap-2 opacity-30">
+            <Lock className="w-3 h-3 text-primary" />
+            <span className="text-[8px] text-muted-foreground font-bold uppercase tracking-widest">
+              Data Encryption Secured // AES-256
+            </span>
           </div>
         </div>
       </form>

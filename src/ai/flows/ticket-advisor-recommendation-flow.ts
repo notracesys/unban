@@ -2,7 +2,7 @@
 'use server';
 /**
  * @fileOverview Uma IA que recomenda o modelo de ticket mais estratégico
- * com base nos detalhes de restrição da conta do usuário.
+ * e agressivo com base nos detalhes de restrição da conta do usuário.
  */
 
 import { ai } from '@/ai/genkit';
@@ -10,31 +10,24 @@ import { z } from 'genkit';
 
 const TicketAdvisorRecommendationInputSchema = z.object({
   banType: z
-    .enum(['Automático', 'Manual', 'Reincidente'])
-    .describe('O tipo de banimento identificado.'),
-  banMessage: z
-    .string()
-    .describe(
-      'A mensagem exata recebida da plataforma ao tentar acessar a conta.'
-    ),
-  selectedTicketCategory: z
-    .string()
-    .optional()
-    .describe(
-      "A categoria escolhida (ex: 'Quero recuperar a conta')."
-    ),
-  accountID: z
-    .string()
-    .optional()
-    .describe("ID da conta do jogo."),
+    .enum(['SOFTWARE / HACK', 'TRAPAÇA / VANTAGEM INDEVIDA', 'BUG / EXPLORAÇÃO DE FALHA', 'REEMBOLSO / ESTORNO', 'OUTRO / MOTIVO NÃO INFORMADO'])
+    .describe('O tipo de banimento identificado pelo usuário.'),
+  email: z.string(),
+  subject: z.string(),
+  nickname: z.string(),
+  accountID: z.string(),
+  suspensionTime: z.string(),
+  occurrenceDate: z.string(),
+  description: z.string().describe('O relato real dos fatos feito pelo usuário.'),
 });
 export type TicketAdvisorRecommendationInput = z.infer<
   typeof TicketAdvisorRecommendationInputSchema
 >;
 
-const TicketAdvisorRecommendationOutputSchema = z
-  .string()
-  .describe('O template de ticket estratégico recomendado.');
+const TicketAdvisorRecommendationOutputSchema = z.object({
+  mainTicket: z.string().describe('O ticket principal, formal e agressivo.'),
+  alternativeTicket: z.string().describe('Um ticket secundário para segunda tentativa com tom mais elevado.'),
+});
 export type TicketAdvisorRecommendationOutput = z.infer<
   typeof TicketAdvisorRecommendationOutputSchema
 >;
@@ -49,34 +42,41 @@ const prompt = ai.definePrompt({
   name: 'ticketAdvisorRecommendationPrompt',
   input: { schema: TicketAdvisorRecommendationInputSchema },
   output: { schema: TicketAdvisorRecommendationOutputSchema },
-  prompt: `Você é um assistente especialista em ajudar usuários a apelar banimentos de contas de jogos, seguindo um método estratégico.
-Seu objetivo é recomendar o modelo de ticket mais adequado com base na mensagem de banimento e no tipo de banimento.
+  prompt: `Você é um assistente especialista em recuperação estratégica de contas. Seu objetivo é gerar dois modelos de tickets (Principal e Alternativo) baseados no tipo de banimento e nos dados fornecidos pelo usuário.
 
-Diretrizes:
-- O tom deve ser calmo, técnico, organizado e solicitar ANÁLISE, não resolução imediata.
-- Evite termos que ativem filtros automáticos (como "hack", "banido injustamente", etc).
-- O objetivo é parecer digno de uma revisão humana.
-- Apenas forneça o texto do template escolhido, sem explicações extras.
+Instruções:
+- Use um tom firme, contestador e extenso.
+- Exija revisão humana e fundamento concreto.
+- Substitua as variáveis [data], [nickname], [ID] pelos valores fornecidos no input.
+- No campo de fatos do template, integre de forma natural a "Descrição" fornecida pelo usuário para que não pareça genérico.
+- O ticket principal deve ser baseado na "Contestação Formal".
+- O ticket alternativo deve ser baseado na "Análise Humana" ou "Contra Resposta Automática" com tom elevado.
 
-Modelos Disponíveis (Templates):
+Dados do Usuário:
+Nickname: {{{nickname}}}
+ID: {{{accountID}}}
+Data: {{{occurrenceDate}}}
+Tipo de Ban: {{{banType}}}
+Relato Real: {{{description}}}
 
-Template 1:
-Prezados, escrevo para solicitar um diagnóstico técnico referente a uma súbita impossibilidade de acessar minha conta. Ao tentar conectar, encontro uma restrição inesperada que não consigo resolver. Acredito que possa se tratar de uma anomalia sistêmica, pois tenho ciência de que minhas atividades sempre estiveram em conformidade com os Termos de Serviço. Solicito, por gentileza, uma verificação manual do estado da minha conta e um esclarecimento sobre a natureza desta restrição. Fico à disposição para auxiliar na investigação.
+Baseie-se nos protocolos abaixo para cada categoria:
 
-Template 2:
-À equipe técnica, venho reportar uma irregularidade que impede meu acesso à plataforma. Minha conta tornou-se inacessível sem aviso prévio, e suspeito de uma falha ou um erro em algum processo de monitoramento automático. Gostaria de reiterar que sigo rigorosamente as diretrizes da comunidade. Sendo assim, peço formalmente que um analista investigue o ocorrido e me forneça um parecer sobre a causa do problema de acesso. Permaneço disponível para fornecer logs ou outras informações.
+{{#if (eq banType "SOFTWARE / HACK")}}
+Principal (Contestação Formal):
+"Venho contestar formalmente o banimento aplicado à minha conta e solicitar uma revisão manual, individual e completa do caso. No dia {{{occurrenceDate}}}, ao tentar acessar minha conta, fui informado de que ela havia sido banida por suposto uso de software de terceiros... Sobre os fatos: {{{description}}}. Solicito a conferência de registros de acesso, dispositivo e horário..."
 
-Template 3:
-Dirijo-me a vocês para requisitar suporte a respeito de um problema de acesso à minha conta. Desde recentemente, não consigo mais utilizar os serviços. Considerando que meu histórico de uso é pautado pelo cumprimento das regras, a situação me leva a crer em um erro técnico ou um falso positivo de algum sistema. Peço que uma análise de integridade da conta seja conduzida por um membro da equipe para identificar a origem desta anomalia. Aguardo um retorno e agradeço a atenção.
+Alternativo (Análise Humana):
+"Venho exigir uma nova análise do banimento da minha conta, com verificação dos registros específicos e não apenas uma resposta padronizada... Sobre os fatos: {{{description}}}. Requeiro a análise humana e a remoção imediata da penalidade."
+{{/if}}
 
-Template 4:
-Saudações. Contato a equipe de suporte para obter assistência com uma falha que está bloqueando o acesso à minha conta. Não recebi nenhuma notificação que justificasse tal impedimento, o que sugere uma possível inconsistência nos sistemas de validação. Tenho plena convicção de minha conformidade com as políticas do jogo. Solicito uma auditoria humana no registro de atividades da minha conta para esclarecer este incidente. Coloco-me à disposição para o que for preciso.
+{{#if (eq banType "TRAPAÇA / VANTAGEM INDEVIDA")}}
+Principal:
+"Venho contestar formalmente o banimento aplicado à minha conta por suposto trapaça ou vantagem indevida... Sobre os fatos: {{{description}}}. Denúncia de outro jogador não é prova. Solicito conferência de histórico de partidas e desempenho..."
+{{/if}}
 
-Escolha o melhor modelo para os detalhes abaixo:
+(Aplique a mesma lógica de tom firme para as outras categorias: BUG, REEMBOLSO, OUTRO).
 
-Tipo de Banimento: {{{banType}}}
-Mensagem de Banimento: {{{banMessage}}}
-`,
+Gere os dois tickets completos prontos para copiar.`,
 });
 
 const ticketAdvisorRecommendationFlow = ai.defineFlow(
@@ -88,7 +88,7 @@ const ticketAdvisorRecommendationFlow = ai.defineFlow(
   async (input) => {
     const { output } = await prompt(input);
     if (!output) {
-      throw new Error('Falha ao gerar recomendação.');
+      throw new Error('Falha ao gerar tickets estratégicos.');
     }
     return output;
   }
