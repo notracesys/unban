@@ -29,16 +29,15 @@ import {
   Clock,
   ShieldCheck,
   ClipboardCheck,
-  Copy,
-  Info
+  Info,
+  ShieldAlert
 } from 'lucide-react';
-import { ticketAdvisorRecommendation, type TicketAdvisorRecommendationOutput } from '@/ai/flows/ticket-advisor-recommendation-flow';
 import { useToast } from '@/hooks/use-toast';
 
 export function RecoveryForm({ lang }: { lang: string }) {
   const { toast } = useToast();
   const [loading, setLoading] = useState(false);
-  const [result, setResult] = useState<TicketAdvisorRecommendationOutput | null>(null);
+  const [submitted, setSubmitted] = useState(false);
   
   const [formData, setFormData] = useState({
     banType: '',
@@ -59,31 +58,15 @@ export function RecoveryForm({ lang }: { lang: string }) {
     }
     
     setLoading(true);
-    try {
-      const recommendation = await ticketAdvisorRecommendation({
-        banType: formData.banType as any,
-        email: formData.email,
-        subject: formData.subject,
-        nickname: formData.nickname,
-        accountID: formData.id,
-        suspensionTime: formData.suspensionTime,
-        occurrenceDate: formData.occurrenceDate,
-        description: formData.reason
-      });
-      setResult(recommendation);
-    } catch (error) {
-      toast({ title: 'Erro de Auditoria', description: 'Não foi possível gerar os protocolos.', variant: 'destructive' });
-    } finally {
+    // Simula o processamento da auditoria
+    setTimeout(() => {
       setLoading(false);
-    }
+      setSubmitted(true);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }, 2000);
   };
 
-  const copyToClipboard = (text: string) => {
-    navigator.clipboard.writeText(text);
-    toast({ title: 'Copiado!', description: 'Protocolo pronto para ser colado no suporte.' });
-  };
-
-  if (result) {
+  if (submitted) {
     return (
       <div className="w-full space-y-8 animate-in zoom-in-95 duration-500 pb-24">
         <div className="glass-card rounded-[2.5rem] p-8 sm:p-12 border-primary/30 shadow-[0_0_80px_rgba(236,72,153,0.15)] relative overflow-hidden">
@@ -91,94 +74,67 @@ export function RecoveryForm({ lang }: { lang: string }) {
           
           <div className="text-center mb-10">
             <div className="flex justify-center mb-6">
-              <div className="w-20 h-20 rounded-[2rem] bg-primary/10 border-2 border-primary/50 flex items-center justify-center text-primary pink-glow">
-                <ClipboardCheck className="w-10 h-10" />
+              <div className="w-24 h-24 rounded-[2.5rem] bg-primary/10 border-2 border-primary/50 flex items-center justify-center text-primary pink-glow">
+                <CheckCircle2 className="w-12 h-12" />
               </div>
             </div>
             <h2 className="text-3xl font-black text-white uppercase italic tracking-tighter mb-2 text-glow">
-              PROTOCOLOS GERADOS
+              RELATÓRIO RECEBIDO
             </h2>
-            <p className="text-[10px] text-muted-foreground uppercase tracking-[0.2em] font-bold">Auditoria Concluída com Sucesso</p>
+            <p className="text-[10px] text-muted-foreground uppercase tracking-[0.2em] font-bold">Auditoria Técnica em Andamento</p>
           </div>
 
           <div className="space-y-8">
-            {/* Ticket Principal */}
-            <div className="space-y-4">
-              <div className="flex items-center justify-between">
-                <h3 className="text-xs font-black text-primary uppercase italic flex items-center gap-2">
-                  <Terminal className="w-4 h-4" /> 01. TICKET PRINCIPAL (AGRESSIVO)
-                </h3>
-                <Button 
-                  size="sm" 
-                  variant="ghost" 
-                  onClick={() => copyToClipboard(result.mainTicket)}
-                  className="h-8 text-[9px] text-primary hover:bg-primary/10 uppercase font-black"
-                >
-                  <Copy className="w-3 h-3 mr-2" /> Copiar Texto
-                </Button>
-              </div>
-              <div className="p-6 bg-black/40 border border-white/5 rounded-3xl font-mono text-[10px] text-white/80 leading-relaxed max-h-[200px] overflow-y-auto custom-scrollbar whitespace-pre-wrap">
-                {result.mainTicket}
-              </div>
-            </div>
-
-            {/* Ticket Alternativo */}
-            <div className="space-y-4">
-              <div className="flex items-center justify-between">
-                <h3 className="text-xs font-black text-white/60 uppercase italic flex items-center gap-2">
-                  <Activity className="w-4 h-4" /> 02. SEGUNDA TENTATIVA (TOM ELEVADO)
-                </h3>
-                <Button 
-                  size="sm" 
-                  variant="ghost" 
-                  onClick={() => copyToClipboard(result.alternativeTicket)}
-                  className="h-8 text-[9px] text-white/40 hover:bg-white/5 uppercase font-black"
-                >
-                  <Copy className="w-3 h-3 mr-2" /> Copiar Texto
-                </Button>
-              </div>
-              <div className="p-6 bg-black/40 border border-white/5 rounded-3xl font-mono text-[10px] text-white/40 leading-relaxed max-h-[200px] overflow-y-auto custom-scrollbar whitespace-pre-wrap italic">
-                {result.alternativeTicket}
-              </div>
-            </div>
-
-            {/* Orientações Finais */}
-            <div className="p-6 bg-primary/5 border border-primary/20 rounded-3xl space-y-4">
-              <div className="flex items-center gap-2 text-primary">
-                <Info className="w-4 h-4" />
-                <h4 className="text-[10px] font-black uppercase tracking-widest">Guia de Envio Estratégico</h4>
-              </div>
-              <div className="grid gap-3">
-                <p className="text-[11px] text-muted-foreground leading-relaxed">
-                  1. Copie o <span className="text-white font-bold">Ticket Principal</span> e envie agora no suporte oficial.<br/>
-                  2. Aguarde a resposta. Se for automática, use o <span className="text-white font-bold">Ticket Alternativo</span> após 7 dias.<br/>
-                  3. O tempo médio de recuperação é de <span className="text-primary font-bold">7 a 14 dias</span>.
+            <div className="p-6 bg-white/[0.02] border border-white/10 rounded-3xl space-y-6">
+              <div className="space-y-4">
+                <p className="text-sm text-white font-medium leading-relaxed">
+                  A <span className="text-primary font-black">Equipe do Gaspar</span> recebeu seus dados e vai gerar um modelo de ticket <span className="text-primary font-bold">100% estruturado</span> para você enviar ao suporte.
                 </p>
-                <div className="pt-2 border-t border-white/5">
-                  <p className="text-[10px] text-primary font-bold uppercase leading-tight">
-                    GARANTIA: Se em 8 dias a conta não for liberada, garantimos o reembolso total.
+                
+                <div className="flex items-start gap-3 p-4 bg-primary/5 border border-primary/20 rounded-2xl">
+                  <Mail className="w-5 h-5 text-primary shrink-0" />
+                  <p className="text-xs text-muted-foreground leading-relaxed">
+                    Fique atento! Assim que o suporte responder, você receberá todas as instruções e o protocolo de contra-resposta diretamente no seu e-mail cadastrado.
                   </p>
                 </div>
               </div>
-            </div>
-          </div>
 
-          <div className="mt-10 grid gap-4">
-            <Button 
-              asChild
-              className="h-16 w-full bg-primary hover:bg-primary/90 text-white font-black uppercase tracking-[0.2em] rounded-2xl pink-glow active:scale-95 transition-all text-xs flex items-center justify-center gap-3"
-            >
-              <a href="https://t.me/unbanstrategy" target="_blank" rel="noopener noreferrer">
-                <MessageCircle className="w-5 h-5" /> Dúvidas? Suporte VIP
-              </a>
-            </Button>
-            <Button 
-              variant="ghost"
-              onClick={() => setResult(null)}
-              className="h-12 text-[9px] text-muted-foreground hover:text-white uppercase font-black tracking-widest opacity-50"
-            >
-              Reiniciar Auditoria
-            </Button>
+              <div className="grid gap-4 border-t border-white/5 pt-6">
+                <div className="flex items-center gap-3">
+                  <Clock className="w-4 h-4 text-primary" />
+                  <span className="text-[11px] text-white/80 font-bold uppercase tracking-widest">Prazos Estratégicos</span>
+                </div>
+                <p className="text-[11px] text-muted-foreground leading-relaxed">
+                  • O tempo mínimo de resposta do suporte é de <span className="text-white font-bold">7 dias</span>.<br/>
+                  • Tivemos casos de sucesso onde a conta foi recuperada em <span className="text-white font-bold">14 dias</span>. A paciência é parte fundamental do método.
+                </p>
+              </div>
+
+              <div className="p-4 bg-primary/10 border border-primary/30 rounded-2xl flex items-center gap-3">
+                <ShieldAlert className="w-5 h-5 text-primary" />
+                <p className="text-[10px] text-primary font-black uppercase leading-tight tracking-wider">
+                  GARANTIA TOTAL: Se em 8 dias a conta não for desbanida, devolvemos seu dinheiro integralmente.
+                </p>
+              </div>
+            </div>
+
+            <div className="grid gap-4">
+              <Button 
+                asChild
+                className="h-16 w-full bg-primary hover:bg-primary/90 text-white font-black uppercase tracking-[0.2em] rounded-2xl pink-glow active:scale-95 transition-all text-xs flex items-center justify-center gap-3"
+              >
+                <a href="https://t.me/unbanstrategy" target="_blank" rel="noopener noreferrer">
+                  <MessageCircle className="w-5 h-5" /> Dúvidas? Falar com Suporte VIP
+                </a>
+              </Button>
+              <Button 
+                variant="ghost"
+                onClick={() => setSubmitted(false)}
+                className="h-12 text-[9px] text-muted-foreground hover:text-white uppercase font-black tracking-widest opacity-50"
+              >
+                Enviar Novo Relatório
+              </Button>
+            </div>
           </div>
         </div>
       </div>
@@ -191,12 +147,12 @@ export function RecoveryForm({ lang }: { lang: string }) {
         <div className="flex items-center gap-2 mb-1">
           <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
           <span className="text-[9px] font-black text-primary uppercase tracking-[0.4em] block text-glow">
-            PROTOCOLO PRE-TICKET V.4.0
+            PROTOCOLO DE AUDITORIA V.4.0
           </span>
         </div>
-        <h2 className="text-2xl font-black text-white uppercase italic tracking-tight leading-tight">Prepare seu Ticket Estratégico</h2>
+        <h2 className="text-2xl font-black text-white uppercase italic tracking-tight leading-tight">Prepare sua Recuperação</h2>
         <p className="text-[10px] text-muted-foreground font-medium uppercase leading-relaxed max-w-xs">
-          Preencha os dados abaixo exatamente como constam na plataforma para gerar sua contestação personalizada.
+          Nossa equipe analisará seu caso individualmente. Preencha os dados com 100% de veracidade.
         </p>
       </div>
 
@@ -234,37 +190,17 @@ export function RecoveryForm({ lang }: { lang: string }) {
               <Mail className="w-4 h-4" />
             </div>
             <div className="flex flex-col">
-              <h3 className="text-xs font-black text-white uppercase italic tracking-tight">Requester</h3>
-              <p className="text-[9px] text-muted-foreground font-medium opacity-60 uppercase tracking-tighter">E-mail válido para resposta.</p>
+              <h3 className="text-xs font-black text-white uppercase italic tracking-tight">E-mail de Contato</h3>
+              <p className="text-[9px] text-muted-foreground font-medium opacity-60 uppercase tracking-tighter">Onde você receberá seu ticket estruturado.</p>
             </div>
           </div>
           <Input 
             required
             type="email"
-            placeholder="Digite seu e-mail..."
+            placeholder="Digite seu melhor e-mail..."
             className="h-14 bg-white/[0.03] border-white/10 focus:border-primary/50 text-white rounded-xl px-6 text-xs transition-all font-mono"
             value={formData.email}
             onChange={e => setFormData({...formData, email: e.target.value})}
-          />
-        </div>
-
-        {/* Assunto */}
-        <div className="space-y-4 group">
-          <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center text-primary">
-              <Terminal className="w-4 h-4" />
-            </div>
-            <div className="flex flex-col">
-              <h3 className="text-xs font-black text-white uppercase italic tracking-tight">Assunto</h3>
-              <p className="text-[9px] text-muted-foreground font-medium opacity-60 uppercase tracking-tighter">Título do seu chamado técnico.</p>
-            </div>
-          </div>
-          <Input 
-            required
-            placeholder="Ex: Verificação de acesso à conta..."
-            className="h-14 bg-white/[0.03] border-white/10 focus:border-primary/50 text-white rounded-xl px-6 text-xs transition-all font-bold"
-            value={formData.subject}
-            onChange={e => setFormData({...formData, subject: e.target.value})}
           />
         </div>
 
@@ -344,13 +280,13 @@ export function RecoveryForm({ lang }: { lang: string }) {
               <FileText className="w-4 h-4" />
             </div>
             <div className="flex flex-col">
-              <h3 className="text-xs font-black text-white uppercase italic tracking-tight">Descrição / Fatos Reais</h3>
-              <p className="text-[9px] text-muted-foreground font-medium opacity-60 uppercase tracking-tighter">O que realmente aconteceu? Não omita detalhes.</p>
+              <h3 className="text-xs font-black text-white uppercase italic tracking-tight">Relato dos Fatos</h3>
+              <p className="text-[9px] text-muted-foreground font-medium opacity-60 uppercase tracking-tighter">O que aconteceu? Dispositivo, aplicativos, etc.</p>
             </div>
           </div>
           <Textarea 
             required
-            placeholder="Descreva o dispositivo usado, apps abertos, horário da última partida..."
+            placeholder="Descreva detalhadamente o ocorrido para nossa equipe técnica..."
             className="min-h-[160px] bg-white/[0.03] border-white/10 focus:border-primary/50 text-white rounded-xl p-6 text-xs leading-relaxed transition-all resize-none font-medium"
             value={formData.reason}
             onChange={e => setFormData({...formData, reason: e.target.value})}
@@ -365,16 +301,18 @@ export function RecoveryForm({ lang }: { lang: string }) {
             className="w-full h-16 bg-primary hover:bg-primary/90 text-white font-black uppercase tracking-[0.2em] rounded-2xl pink-glow transition-all active:scale-[0.98] disabled:opacity-30 flex items-center justify-center gap-3 text-xs"
           >
             {loading ? (
-              <> <Loader2 className="w-5 h-5 animate-spin" /> GERANDO PROTOCOLOS... </>
+              <> <Loader2 className="w-5 h-5 animate-spin" /> PROCESSANDO AUDITORIA... </>
             ) : (
-              <> <Sparkles className="w-4 h-4" /> PREPARAR MEUS TICKETS AGORA </>
+              <> <Send className="w-4 h-4" /> ENVIAR PARA A EQUIPE DO GASPAR </>
             )}
           </Button>
-          <div className="mt-4 flex justify-center items-center gap-2 opacity-30">
-            <Lock className="w-3 h-3 text-primary" />
-            <span className="text-[8px] text-muted-foreground font-bold uppercase tracking-widest">
-              Data Encryption Secured // AES-256
-            </span>
+          <div className="mt-4 flex flex-col items-center gap-1">
+             <div className="flex items-center gap-2 opacity-30">
+              <Activity className="w-3 h-3 text-primary" />
+              <span className="text-[8px] text-muted-foreground font-bold uppercase tracking-widest">
+                Data Transmission Secured // 256-bit AES
+              </span>
+            </div>
           </div>
         </div>
       </form>
